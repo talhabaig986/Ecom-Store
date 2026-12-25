@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Portal</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0c4a6e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            color: #f8fafc;
+        }
+
+        .container {
+            max-width: 780px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(14, 165, 233, 0.16);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            color: #7dd3fc;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-size: 36px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            font-size: 16px;
+            margin-bottom: 36px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .portal-card {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-align: left;
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 16px;
+            padding: 28px;
+            color: #ffffff;
+            backdrop-filter: blur(12px);
+            transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .portal-card:hover {
+            transform: translateY(-4px);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #38bdf8;
+        }
+
+        .icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: rgba(2, 132, 199, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 18px;
+        }
+
+        .portal-card h2 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .portal-card p {
+            font-size: 14px;
+            color: #cbd5e1;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .cta {
+            margin-top: auto;
+            font-size: 14px;
+            font-weight: 600;
+            color: #38bdf8;
+        }
+
+        @media (max-width: 640px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230f172a%22/%3E%3Cpath%20d%3D%22M12%2026l4-10h32l4%2010H12z%22%20fill%3D%22%230ea5e9%22/%3E%3Crect%20x%3D%2215%22%20y%3D%2226%22%20width%3D%2234%22%20height%3D%2224%22%20rx%3D%223%22%20fill%3D%22%23ffffff%22/%3E%3Crect%20x%3D%2227%22%20y%3D%2234%22%20width%3D%2210%22%20height%3D%2216%22%20fill%3D%22%230284c7%22/%3E%3C/svg%3E">
+</head>
+
+<body>
+    <div class="container">
+        <span class="badge">E-Commerce Platform</span>
+        <h1>Choose Your Portal</h1>
+        <p class="subtitle">Select whether you want to browse the storefront or manage your store.</p>
+
+        <div class="grid">
+            <a href="./User App/index.html" class="portal-card">
+                <div class="icon">🛍️</div>
+                <h2>User App</h2>
+                <p>Browse products, manage your cart, and place orders on the customer storefront.</p>
+                <span class="cta">Open User App →</span>
+            </a>
+
+            <a href="./Admin Dashboard/index.html" class="portal-card">
+                <div class="icon">📊</div>
+                <h2>Admin Dashboard</h2>
+                <p>Track live orders, manage categories, products, customers, settings, and Excel reports.</p>
+                <span class="cta">Open Admin Dashboard →</span>
+            </a>
+        </div>
+    </div>
+</body>
+
+</html>
