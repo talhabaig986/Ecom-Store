@@ -14,6 +14,20 @@ function formatOrderNumber(num) {
     return String(num).padStart(4, "0");
 }
 
+function getStatusEmailColors(statusText) {
+    const s = String(statusText || "").toLowerCase();
+    if (s.includes("cancel") || s.includes("reject")) {
+        return { status_bg: "#fee2e2", status_color: "#dc2626", status_border: "#fca5a5" };
+    }
+    if (s.includes("complete") || s.includes("deliver") || s.includes("accept")) {
+        return { status_bg: "#dcfce7", status_color: "#15803d", status_border: "#86efac" };
+    }
+    if (s.includes("continue") || s.includes("process") || s.includes("ship")) {
+        return { status_bg: "#eaf3ff", status_color: "#1769e0", status_border: "#bfdbfe" };
+    }
+    return { status_bg: "#fef3c7", status_color: "#b45309", status_border: "#fcd34d" };
+}
+
 function hideOrderLoader(titleText = "Order Done", iconText = "✓") {
     const loader = document.getElementById("orderLoader");
     const result = document.getElementById("orderResult");
@@ -42,13 +56,15 @@ function showOrderSummary(orderNo, totalBill, status) {
 async function sendOrderEmail(orderNo, totalBill, customerEmail, statusText, itemsList = "") {
     if (!customerEmail) return;
     try {
+        const statusColors = getStatusEmailColors(statusText);
         await emailjs.send("service_o1r7rdo", "template_hc4c4wl", {
             name: "E-Commerce Store",
             order_id: orderNo,
             order_items: itemsList,
             order_total: String(totalBill ?? 0).replace(/^(\$|Rs\s*)/i, ""),
             email: customerEmail,
-            order_status: statusText
+            order_status: statusText,
+            ...statusColors
         });
     } catch (e) {
         console.warn("Order confirmation email error:", e);
