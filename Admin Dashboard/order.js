@@ -20,6 +20,20 @@ function getOrderTimeMs(ts) {
     return 0;
 }
 
+function getStatusEmailColors(statusText) {
+    const s = String(statusText || "").toLowerCase();
+    if (s.includes("cancel") || s.includes("reject")) {
+        return { status_bg: "#fee2e2", status_color: "#dc2626", status_border: "#fca5a5" };
+    }
+    if (s.includes("complete") || s.includes("deliver") || s.includes("accept")) {
+        return { status_bg: "#dcfce7", status_color: "#15803d", status_border: "#86efac" };
+    }
+    if (s.includes("continue") || s.includes("process") || s.includes("ship")) {
+        return { status_bg: "#eaf3ff", status_color: "#1769e0", status_border: "#bfdbfe" };
+    }
+    return { status_bg: "#fef3c7", status_color: "#b45309", status_border: "#fcd34d" };
+}
+
 const getAllOrder = async () => {
     orderList = []
 
@@ -199,13 +213,15 @@ async function updateOrder() {
                     return `${p.productName || "Item"} (x${q}) - Rs ${unitPrice * q}`;
                 }).join("\n")
                 : "";
+            const statusColors = getStatusEmailColors(orderStatus.value);
             await emailjs.send("service_o1r7rdo", "template_hc4c4wl", {
                 name: "E-Commerce Store",
                 order_id: orderData.orderNumber || orderData.orderId || orderCurrentId,
                 order_items: formattedItems,
                 order_total: String(orderData.totalPrice ?? 0).replace(/^(\$|Rs\s*)/i, ""),
                 email: customerEmail,
-                order_status: orderStatus.value
+                order_status: orderStatus.value,
+                ...statusColors
             });
             showPopup("Order updated & email sent", "success");
         } catch (e) {
