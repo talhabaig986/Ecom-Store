@@ -1,10 +1,10 @@
-import { showPopup } from './toast.js';
+import { showPopup, getFriendlyError } from './toast.js';
 import { firebaseConfig } from './firebase_config.js';
 import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js";
 import { getFirestore, doc, getDoc, getDocs, setDoc, collection, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js";
 
-const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+const app = (getApps().find(a => a.name === "user-app") || initializeApp(firebaseConfig, "user-app"));
 const auth = getAuth(app);
 const db = getFirestore(app);
 
@@ -30,9 +30,16 @@ function resolveAuthUser() {
 
 async function getUserDetails() {
     const authUser = await resolveAuthUser();
-    let uid = authUser?.uid || localStorage.getItem("userId") || "guest";
-    let name = authUser?.displayName || localStorage.getItem("customerName") || "";
-    let email = authUser?.email || localStorage.getItem("customerEmail") || "";
+    if (!authUser || authUser.email === "admin@ecomstore.com") {
+        localStorage.removeItem("userLogin");
+        localStorage.removeItem("userId");
+        localStorage.removeItem("customerName");
+        localStorage.removeItem("customerEmail");
+        return null;
+    }
+    let uid = authUser.uid;
+    let name = authUser.displayName || localStorage.getItem("customerName") || "";
+    let email = authUser.email || localStorage.getItem("customerEmail") || "";
 
     if (uid && uid !== "guest") {
         try {
@@ -72,7 +79,7 @@ function showAllItem() {
         if (pay) pay.style.display = "none";
         addToCard.innerHTML = `
             <tr>
-                <td colspan="7" style="text-align:center; padding:28px; color:#0f172a; font-weight:600;">Your cart is empty</td>
+                <td colspan="7" style="text-align:center; padding:28px; font-weight:600;">Your cart is empty</td>
             </tr>
         `;
         return;
@@ -120,7 +127,7 @@ function showAllItem() {
     addToCard.innerHTML += `
     <tr>
         <td colspan="4" style="font-weight:700;">Total</td>
-        <td colspan="3" style="font-weight:700; color:#0f172a;">Rs ${totalPrice}</td>
+        <td colspan="3" style="font-weight:700;">Rs ${totalPrice}</td>
     </tr>
     `;
 }
@@ -146,13 +153,21 @@ async function payAmount() {
 
     try {
         const userInfo = await getUserDetails();
+        if (!userInfo) {
+            showPopup("Please sign in to place your order", "info");
+            setTimeout(() => { window.location.href = "./login.html"; }, 650);
+            if (pay) {
+                pay.disabled = false;
+                pay.innerText = "Pay Now";
+            }
+            return;
+        }
 
         // Keep cart in localStorage until Stripe redirects back to order.html
         localStorage.setItem("TotalPrice", totalPrice);
         localStorage.setItem("userId", userInfo.uid);
         localStorage.setItem("customerName", userInfo.name);
         localStorage.setItem("customerEmail", userInfo.email);
-        localStorage.removeItem("pendingOrderId");
 
         const stripeLink = "https://buy.stripe.com/test_14A3cugZR0SA43edHz0sU01";
         const cents = Math.round(totalPrice * 100);
@@ -162,7 +177,7 @@ async function payAmount() {
         window.location.href = `${stripeLink}?prefilled_amount=${cents}${emailParam}`;
     } catch (error) {
         console.error("Error placing order before Stripe:", error);
-        showPopup(error.message || "Could not start payment. Try again.", "error");
+        showPopup(getFriendlyError(error, "Could not start payment. Please try again."), "error");
         if (pay) {
             pay.disabled = false;
             pay.innerText = "Pay Now";
@@ -188,3 +203,15 @@ window.updateQuantity = updateQuantity;
 window.decQuantity = decQuantity;
 window.payAmount = payAmount;
 showAllItem();
+
+// Require login even if AddToCard.html is opened directly
+resolveAuthUser().then((u) => {
+    if (!u) {
+        localStorage.removeItem("userLogin");
+        localStorage.removeItem("userId");
+        localStorage.removeItem("customerName");
+        localStorage.removeItem("customerEmail");
+        showPopup("Please sign in or register first to access your cart", "info");
+        setTimeout(() => { window.location.replace("./login.html"); }, 700);
+    }
+});

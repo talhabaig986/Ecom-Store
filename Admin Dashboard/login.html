@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin Login | ECOM STORE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" sizes="96x96" href="../favicons/ecom-admin-login-20261226.png">
+    <meta name="theme-color" content="#f4f6fb">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body {
+            min-height: 100vh;
+            width: 100%;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f4f6fb;
+            color: #0f172a;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+        }
+        @keyframes cardIn {
+            from { opacity: 0; transform: translate3d(0, 12px, 0); }
+            to   { opacity: 1; transform: translate3d(0, 0, 0); }
+        }
+        .login-shell {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 18px;
+        }
+        .login-card {
+            width: 100%;
+            max-width: 820px;
+            display: grid;
+            grid-template-columns: 310px 1fr;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 20px 44px -22px rgba(15, 23, 42, 0.22);
+            animation: cardIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .login-visual {
+            background: linear-gradient(160deg, #0b162c 0%, #112a52 100%);
+            color: #ffffff;
+            padding: 32px 26px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 14px;
+        }
+        .admin-illustration {
+            width: 124px;
+            height: 124px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(255, 255, 255, 0.26);
+            background: #1e293b;
+        }
+        .visual-tag {
+            display: inline-block;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #93c5fd;
+        }
+        .login-visual h2 {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-top: 2px;
+        }
+        .login-visual p {
+            font-size: 13px;
+            line-height: 1.55;
+            color: rgba(226, 232, 240, 0.88);
+            max-width: 230px;
+        }
+        .visual-meta {
+            margin-top: 4px;
+            font-size: 11.5px;
+            font-weight: 500;
+            color: #cbd5e1;
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.06);
+        }
+        .login-fields {
+            padding: 30px 34px 26px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .login-fields h1 {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            color: #0f172a;
+            margin-bottom: 4px;
+        }
+        .login-lead {
+            font-size: 13.5px;
+            color: #64748b;
+            margin-bottom: 16px;
+        }
+        .access-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 3px solid #2563eb;
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 16px;
+        }
+        .access-title {
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #334155;
+            margin-bottom: 6px;
+        }
+        .access-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #64748b;
+            padding: 2px 0;
+        }
+        .access-row code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 12px;
+            font-weight: 600;
+            color: #0f172a;
+            background: #e8eefc;
+            padding: 2px 7px;
+            border-radius: 5px;
+        }
+        label {
+            display: block;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 12px;
+        }
+        .admin-input-wrap,
+        .admin-password-wrap {
+            position: relative;
+            margin-top: 5px;
+        }
+        input {
+            width: 100%;
+            height: 41px;
+            padding: 0 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 9px;
+            font-size: 13.5px;
+            color: #0f172a;
+            background: #ffffff;
+            outline: none;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        .admin-password-wrap input { padding-right: 42px; }
+        input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.13);
+        }
+        .admin-eye {
+            position: absolute;
+            right: 6px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 30px;
+            height: 30px;
+            border: 0;
+            background: transparent;
+            color: #64748b;
+            border-radius: 7px;
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+        }
+        .admin-eye:hover { color: #0f172a; background: #f1f5f9; transform: translateY(-50%) !important; box-shadow: none !important; }
+        .admin-eye:active { transform: translateY(-50%) scale(0.94) !important; box-shadow: none !important; }
+        #btn {
+            width: 100%;
+            height: 42px;
+            margin-top: 4px;
+            border: 0;
+            border-radius: 9px;
+            background: #2563eb;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.15s ease, transform 0.15s ease;
+        }
+        #btn:hover { background: #1d4ed8; transform: translate3d(0, -1px, 0); }
+        #btn:active { transform: scale(0.98); }
+        #msg {
+            margin-top: 8px;
+            font-size: 12.5px;
+            color: #dc2626;
+            min-height: 16px;
+        }
+        .login-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 6px;
+            font-size: 12.5px;
+            font-weight: 500;
+            color: #64748b;
+            text-decoration: none;
+            width: fit-content;
+        }
+        .login-back:hover { color: #0f172a; }
+        /* Clearly visible, balanced bottom footer */
+        .admin-login-footer {
+            width: 100%;
+            background: #0f172a;
+            color: #cbd5e1;
+            font-size: 12.5px;
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .admin-login-footer a {
+            color: #93c5fd;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .admin-login-footer a:hover { color: #ffffff; }
+        @media (max-width: 740px) {
+            .login-card { grid-template-columns: 1fr; max-width: 420px; }
+            .login-visual { padding: 24px 20px; }
+            .login-fields { padding: 24px 22px; }
+            .admin-login-footer { justify-content: center; text-align: center; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .login-card { animation: none; }
+        }
+    
+        /* Matching User Auth Animations (GPU-only 60fps) */
+        @keyframes ringSpinSlow { to { transform: rotate(360deg); } }
+        @keyframes ringSpinRev  { to { transform: rotate(-360deg); } }
+        @keyframes fieldSlideIn {
+            from { opacity: 0; transform: translate3d(0, 14px, 0); }
+            to   { opacity: 1; transform: translate3d(0, 0, 0); }
+        }
+        @keyframes avatarFloat {
+            0%, 100% { transform: translate3d(0, 0, 0); }
+            50%      { transform: translate3d(0, -6px, 0); }
+        }
+        .avatar-stage {
+            position: relative;
+            width: 152px;
+            height: 152px;
+            display: grid;
+            place-items: center;
+            animation: avatarFloat 4s ease-in-out infinite;
+        }
+        .avatar-ring-a,
+        .avatar-ring-b {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .avatar-ring-a {
+            inset: 0;
+            border: 1.5px solid rgba(147, 197, 253, 0.35);
+            border-top-color: #60a5fa;
+            animation: ringSpinSlow 9s linear infinite;
+        }
+        .avatar-ring-b {
+            inset: 8px;
+            border: 1px dashed rgba(255, 255, 255, 0.22);
+            animation: ringSpinRev 14s linear infinite;
+        }
+        .login-fields > * {
+            animation: fieldSlideIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .login-fields > *:nth-child(1) { animation-delay: 0.04s; }
+        .login-fields > *:nth-child(2) { animation-delay: 0.08s; }
+        .login-fields > *:nth-child(3) { animation-delay: 0.12s; }
+        .login-fields > *:nth-child(4) { animation-delay: 0.16s; }
+        .login-fields > *:nth-child(5) { animation-delay: 0.20s; }
+        .login-fields > *:nth-child(6) { animation-delay: 0.24s; }
+        .login-fields > *:nth-child(7) { animation-delay: 0.28s; }
+        .login-fields > *:nth-child(8) { animation-delay: 0.32s; }
+
+    </style>
+    <link rel="stylesheet" href="ecom-animations.css">
+
+    <style>
+      footer.admin-login-footer {
+        background: #f8fafc !important;
+        border-top: 1px solid #e2e8f0 !important;
+        color: #64748b !important;
+        padding: 13px 24px !important;
+        font-size: 12px !important;
+        font-weight: 600 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        width: 100% !important;
+        margin: auto 0 0 !important;
+        box-sizing: border-box !important;
+      }
+      footer.admin-login-footer a {
+        color: #1769e0 !important;
+        text-decoration: none !important;
+        font-weight: 700 !important;
+      }
+      footer.admin-login-footer a:hover {
+        text-decoration: underline !important;
+      }
+      @media (max-width: 600px) {
+        footer.admin-login-footer {
+          flex-direction: column !important;
+          gap: 4px !important;
+          text-align: center !important;
+        }
+      }
+    </style>
+
+    <style>
+      @keyframes adminCardRise {
+        from { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.985); }
+        to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+      }
+      @keyframes adminAvatarFloat {
+        0%, 100% { transform: translate3d(0, 0, 0); }
+        50%      { transform: translate3d(0, -6px, 0); }
+      }
+      @keyframes adminFieldSlide {
+        from { opacity: 0; transform: translate3d(0, 10px, 0); }
+        to   { opacity: 1; transform: translate3d(0, 0, 0); }
+      }
+      .login-card {
+        max-width: 980px !important;
+        width: 100% !important;
+        min-height: 495px !important;
+        grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr) !important;
+        border-radius: 22px !important;
+        animation: adminCardRise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+      }
+      .login-visual {
+        padding: 38px 34px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+      }
+      .login-fields {
+        padding: 38px 42px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+      }
+      @media (max-width: 740px) {
+        .login-card { grid-template-columns: 1fr !important; max-width: 440px !important; }
+        .login-visual { padding: 26px 22px !important; }
+        .login-fields { padding: 26px 22px !important; }
+      }
+      .login-brand {
+        padding: 36px 34px !important;
+      }
+      .admin-avatar-wrap {
+        animation: adminAvatarFloat 4s ease-in-out infinite !important;
+      }
+      .login-form {
+        padding: 36px 44px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+      }
+      .login-form > * {
+        animation: adminFieldSlide 0.42s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+      }
+      .login-form > *:nth-child(2) { animation-delay: 0.05s !important; }
+      .login-form > *:nth-child(3) { animation-delay: 0.10s !important; }
+      .login-form > *:nth-child(4) { animation-delay: 0.15s !important; }
+      .login-form > *:nth-child(5) { animation-delay: 0.20s !important; }
+      .login-form > *:nth-child(6) { animation-delay: 0.25s !important; }
+      .login-form input {
+        transition: border-color 0.2s ease, transform 0.2s ease !important;
+      }
+      .login-form input:focus {
+        transform: translate3d(0, -1px, 0) !important;
+      }
+      .login-btn {
+        transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease !important;
+      }
+      .login-btn:hover {
+        transform: translate3d(0, -2px, 0) !important;
+        filter: brightness(1.06) !important;
+      }
+      @media (max-width: 720px) {
+        .login-card { min-height: auto !important; border-radius: 18px !important; }
+        .login-brand { padding: 26px 22px !important; }
+        .login-form { padding: 26px 22px !important; }
+      }
+    </style>
+
+    <style>
+      @keyframes adminTextShimmer {
+        0%   { background-position: -180% 0; }
+        100% { background-position: 180% 0; }
+      }
+      @keyframes adminLivePulse {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50%      { opacity: 0.55; transform: scale(1.22); }
+      }
+      .login-visual .visual-kicker,
+      .login-visual h2,
+      .login-visual p,
+      .login-visual .visual-pills,
+      .admin-live-status {
+        animation: adminFieldSlide 0.55s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+      }
+      .login-visual h2 {
+        animation-delay: 0.1s !important;
+        background: linear-gradient(90deg, #ffffff 0%, #8fd2ff 45%, #ffffff 90%) !important;
+        background-size: 200% auto !important;
+        -webkit-background-clip: text !important;
+        background-clip: text !important;
+        -webkit-text-fill-color: transparent !important;
+        animation: adminFieldSlide 0.55s ease 0.1s both, adminTextShimmer 4.5s linear infinite !important;
+      }
+      .login-visual p { animation-delay: 0.18s !important; }
+      .login-visual .visual-pills { animation-delay: 0.26s !important; }
+      .admin-live-status {
+        margin-top: 16px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: rgba(16, 185, 129, 0.14);
+        border: 1px solid rgba(52, 211, 153, 0.32);
+        color: #6ee7b7;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        animation-delay: 0.34s !important;
+      }
+      .admin-live-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #34d399;
+        animation: adminLivePulse 1.8s ease-in-out infinite;
+      }
+    </style>
+
+    <style>
+      @keyframes adminOrbitSlow {
+        from { transform: rotate(0deg); }
+        to   { transform: rotate(360deg); }
+      }
+      @keyframes adminOrbitRev {
+        from { transform: rotate(360deg); }
+        to   { transform: rotate(0deg); }
+      }
+      @keyframes adminPanelGlow {
+        0%, 100% { transform: scale(1); opacity: 0.92; }
+        50%      { transform: scale(1.04); opacity: 1; }
+      }
+      .login-visual .avatar-stage {
+        animation: adminAvatarFloat 3.8s ease-in-out infinite !important;
+      }
+      .login-visual .avatar-ring-a {
+        animation: adminOrbitSlow 12s linear infinite !important;
+      }
+      .login-visual .avatar-ring-b {
+        animation: adminOrbitRev 16s linear infinite !important;
+      }
+      .login-visual .visual-tag {
+        animation: adminFieldSlide 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both !important;
+      }
+      .login-visual h2 {
+        background: linear-gradient(90deg, #ffffff 0%, #7dd3fc 45%, #ffffff 90%) !important;
+        background-size: 200% auto !important;
+        -webkit-background-clip: text !important;
+        background-clip: text !important;
+        -webkit-text-fill-color: transparent !important;
+        animation: adminFieldSlide 0.5s ease 0.12s both, adminTextShimmer 3.6s linear infinite !important;
+      }
+      .login-visual p {
+        animation: adminFieldSlide 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both !important;
+      }
+      .login-visual .visual-meta {
+        animation: adminFieldSlide 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both, adminPanelGlow 3.2s ease-in-out infinite !important;
+      }
+      .login-visual .admin-live-status {
+        margin-top: 14px !important;
+        background: rgba(16, 185, 129, 0.16) !important;
+        border: 1px solid rgba(52, 211, 153, 0.38) !important;
+        color: #a7f3d0 !important;
+        animation: adminFieldSlide 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both !important;
+      }
+    </style>
+
+    <style>
+      .login-visual {
+        position: relative !important;
+        overflow: hidden !important;
+      }
+      /* Sweeping subtle diagonal light beam across navy panel */
+      .login-visual::after {
+        content: "" !important;
+        position: absolute !important;
+        top: -40% !important;
+        left: -60% !important;
+        width: 55% !important;
+        height: 180% !important;
+        background: linear-gradient(90deg, transparent, rgba(125, 211, 252, 0.14), transparent) !important;
+        transform: rotate(22deg) translate3d(-120%, 0, 0) !important;
+        animation: adminBeamSweep 5.5s ease-in-out infinite !important;
+        pointer-events: none !important;
+      }
+      @keyframes adminBeamSweep {
+        0%   { transform: rotate(22deg) translate3d(-140%, 0, 0); opacity: 0; }
+        25%  { opacity: 1; }
+        55%  { transform: rotate(22deg) translate3d(340%, 0, 0); opacity: 0; }
+        100% { transform: rotate(22deg) translate3d(340%, 0, 0); opacity: 0; }
+      }
+      /* Visible dual counter-rotating dashed/solid rings around avatar */
+      .login-visual .avatar-stage {
+        position: relative !important;
+        animation: adminAvatarBob 3.2s ease-in-out infinite !important;
+      }
+      @keyframes adminAvatarBob {
+        0%, 100% { transform: translate3d(0, 0, 0); }
+        50%      { transform: translate3d(0, -10px, 0); }
+      }
+      .login-visual .avatar-ring-a {
+        border: 2px dashed rgba(96, 165, 250, 0.72) !important;
+        animation: adminOrbitSlow 9s linear infinite !important;
+      }
+      .login-visual .avatar-ring-b {
+        border: 2px solid rgba(56, 189, 248, 0.45) !important;
+        border-top-color: #38bdf8 !important;
+        border-right-color: transparent !important;
+        animation: adminOrbitRev 6s linear infinite !important;
+      }
+      /* Floating mini glass badges (matching User Login energy!) */
+      .adm-float-badge {
+        position: absolute;
+        z-index: 3;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        color: #f8fafc;
+        font-size: 11px;
+        font-weight: 700;
+        white-space: nowrap;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+        pointer-events: none;
+      }
+      .adm-float-badge i {
+        width: 22px;
+        height: 22px;
+        border-radius: 7px;
+        display: grid;
+        place-items: center;
+        font-style: normal;
+        font-size: 12px;
+        background: rgba(56, 189, 248, 0.25);
+        color: #7dd3fc;
+      }
+      .adm-float-top {
+        top: 26px;
+        right: 18px;
+        animation: admFloatA 3.6s ease-in-out infinite;
+      }
+      .adm-float-bot {
+        bottom: 92px;
+        left: 16px;
+        animation: admFloatB 4.1s ease-in-out infinite;
+      }
+      .adm-float-bot i {
+        background: rgba(16, 185, 129, 0.26);
+        color: #6ee7b7;
+      }
+      @keyframes admFloatA {
+        0%, 100% { transform: translate3d(0, 0, 0); }
+        50%      { transform: translate3d(0, -9px, 0); }
+      }
+      @keyframes admFloatB {
+        0%, 100% { transform: translate3d(0, 0, 0); }
+        50%      { transform: translate3d(0, 9px, 0); }
+      }
+      /* Bright orbiting dot */
+      .adm-orbit-dot {
+        position: absolute;
+        top: -5px;
+        left: 50%;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #38bdf8;
+        box-shadow: 0 0 10px #38bdf8;
+        transform: translateX(-50%);
+      }
+      @media (max-width: 740px) {
+        .adm-float-badge { display: none; }
+      }
+    </style>
+</head>
+<body class="admin-login">
+    <main class="login-shell">
+        <form id="form" class="login-card" autocomplete="off">
+            <aside class="login-visual">
+                <div class="adm-float-badge adm-float-top"><i>↗</i><span>Live Orders</span></div>
+                <div class="adm-float-badge adm-float-bot"><i>✓</i><span>Stock Synced</span></div>
+                <div class="avatar-stage"><span class="avatar-ring-a" aria-hidden="true"><span class="adm-orbit-dot"></span></span><span class="avatar-ring-b" aria-hidden="true"></span><img src="assets/admin-avatar.png" alt="ECOM STORE Administrator" width="122" height="122" class="admin-illustration"></div>
+                <span class="visual-tag">Admin Portal</span>
+                <h2>ECOM STORE</h2>
+                <p>Centralized control for products, orders, and customer operations.</p>
+                <span class="visual-meta">Products &middot; Orders &middot; Customers</span>
+                <div class="admin-live-status"><span class="admin-live-dot"></span>All Systems Online &middot; Real-Time Sync</div>
+            </aside>
+            <section class="login-fields">
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:2px;"><img src="./assets/ecom-logo.png" alt="ECOM STORE" style="width:30px;height:30px;border-radius:8px;object-fit:cover;display:block;flex-shrink:0;"><h1 style="margin:0;">Admin Login</h1></div>
+                <p class="login-lead">Sign in to manage your store console.</p>
+                <div class="access-box" aria-label="Administrator access credentials">
+                    <div class="access-title">Administrator Access</div>
+                    <div class="access-row"><span>Email</span><code>admin@ecomstore.com</code></div>
+                    <div class="access-row"><span>Password</span><code>Admin@12345</code></div>
+                </div>
+                <label for="email">Admin Email
+                    <div class="admin-input-wrap">
+                        <input id="email" name="admin-email" type="email" placeholder="Enter admin email address" autocomplete="off" autocapitalize="none" spellcheck="false" readonly onfocus="this.removeAttribute('readonly')" required>
+                    </div>
+                </label>
+                <label for="password">Password
+                    <div class="admin-password-wrap">
+                        <input id="password" name="admin-password" type="password" placeholder="Enter admin password" autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly')" required>
+                        <button class="admin-eye" type="button" onclick="toggleAdminPassword()" aria-label="Show password" title="Show password">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </button>
+                    </div>
+                </label>
+                <button id="btn" type="submit">Sign in to Admin Panel &rarr;</button>
+                <p id="msg" role="alert"></p>
+                <a class="login-back" href="../index.html">&larr; Back to Storefront</a>
+            </section>
+        </form>
+    </main>
+    <footer class="admin-login-footer">
+        <span style="display:inline-flex;align-items:center;gap:8px;"><img src="./assets/ecom-logo.png" alt="ECOM STORE" style="width:20px;height:20px;border-radius:5px;object-fit:cover;display:block;">&copy; 2026 ECOM STORE &middot; All rights reserved</span>
+        <span>Administrator Portal &middot; <a href="../index.html">Store Home</a></span>
+    </footer>
+    <script>
+    function toggleAdminPassword() {
+        const input = document.getElementById("password"), button = document.querySelector(".admin-eye");
+        const isHidden = input.type === "password";
+        input.type = isHidden ? "text" : "password";
+        button.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
+        button.title = isHidden ? "Hide password" : "Show password";
+        button.innerHTML = isHidden
+            ? '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 3 18 18M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.2 6.2A17.4 17.4 0 0 0 2 12s3.6 7 10 7c1 0 2-.2 2.9-.5"/></svg>'
+            : '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+    }
+    window.addEventListener("pageshow", () => {
+        document.getElementById("email").value = "";
+        document.getElementById("password").value = "";
+    });
+    </script>
+    <script type="module" src="login.js"></script>
+    <script src="ecom-animations.js"></script>
+</body>
+</html>

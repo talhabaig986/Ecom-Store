@@ -1,10 +1,10 @@
-import { showPopup } from "./toast.js";
+import { showPopup, getFriendlyError } from "./toast.js";
 import { firebaseConfig } from './firebase_config.js';
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js";
-import { getAuth, createUserWithEmailAndPassword, sendEmailVerification } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js";
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, sendEmailVerification, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js";
 import { getFirestore, doc, setDoc } from 'https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js';
 
-const app = initializeApp(firebaseConfig)
+const app = (getApps().find(a => a.name === "user-app") || initializeApp(firebaseConfig, "user-app"))
 const auth = getAuth(app)
 console.log(auth)
 
@@ -75,17 +75,24 @@ signup.addEventListener("click", async function () {
       })
       .catch((e) => {
          console.log(e)
-         showPopup(e.message || "Signup failed", "error")
+         showPopup(getFriendlyError(e, "Could not create your account. Please check your details and try again."), "error")
       })
 })
 
 
-function checkLoginStatus(){
-    var userLoginStatus = localStorage.getItem("userLogin")
-    if(userLoginStatus=="true"){
-        window.location.replace("home.html")
-
-    }
+function checkLoginStatus() {
+    onAuthStateChanged(auth, (user) => {
+        if (user && user.email !== "admin@ecomstore.com") {
+            localStorage.setItem("userLogin", "true");
+            localStorage.setItem("userId", user.uid);
+            window.location.replace("home.html");
+        } else {
+            localStorage.removeItem("userLogin");
+            localStorage.removeItem("userId");
+            localStorage.removeItem("customerName");
+            localStorage.removeItem("customerEmail");
+        }
+    });
 }
 checkLoginStatus()
 

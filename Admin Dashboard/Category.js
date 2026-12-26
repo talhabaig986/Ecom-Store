@@ -1,9 +1,9 @@
-import { showPopup } from "./theme.js";
+import { showPopup, showConfirmPopup } from "./theme.js";
 import { firebaseConfig } from './config/firebase_config.js'
 import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js";
 import { getFirestore, collection, where, getDocs, query, doc, setDoc, serverTimestamp, deleteDoc, updateDoc } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js";
 
-const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig)
+const app = (getApps().find(a => a.name === "admin-app") || initializeApp(firebaseConfig, "admin-app"))
 const db = getFirestore(app)
 
 const catName = document.getElementById("catName")
@@ -44,7 +44,7 @@ async function getAllCategory() {
      <tr>
         <th>S.no</th>
         <th>Category Name</th>
-        <th>Status</th>
+        <th>Action</th>
     </tr>
     `
     if (data.docs.length === 0) {
@@ -71,8 +71,10 @@ function editCategory(e) {
     catBtn.classList.add("d-none")
     uptBtn.classList.remove("d-none")
     selectedItem = e
-    var categoryName = e.parentNode.parentNode.children[1].innerText
+    const row = e.closest("tr")
+    const categoryName = row ? row.children[1].innerText : ""
     catName.value = categoryName
+    catName.focus()
 }
 
 async function updateCategory() {
@@ -92,11 +94,15 @@ async function updateCategory() {
 }
 
 async function DeleteDoc(e) {
+    const row = e.closest("tr")
+    const catLabel = row && row.children[1] ? row.children[1].innerText.trim() : "this category"
+    const ok = await showConfirmPopup(`Are you sure you want to delete "${catLabel}"?`, "Delete Category");
+    if (!ok) return;
     const categoryReg = doc(db, "Category", e.id)
     await deleteDoc(categoryReg)
     .then(() => {
         showPopup("Category deleted successfully", "success");
-        e.parentNode.parentNode.remove()
+        if (row) row.remove()
         getAllCategory()
     })
     .catch((err) => {

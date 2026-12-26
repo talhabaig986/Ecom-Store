@@ -1,11 +1,11 @@
-import { showPopup } from "./toast.js";
+import { showPopup, getFriendlyError } from "./toast.js";
 import { firebaseConfig } from './firebase_config.js';
 import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js";
 import { getFirestore, setDoc, doc, getDoc, getDocs, collection, serverTimestamp } from 'https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js';
 import emailjs from "https://cdn.jsdelivr.net/npm/@emailjs/browser@4/+esm";
 
-const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+const app = (getApps().find(a => a.name === "user-app") || initializeApp(firebaseConfig, "user-app"));
 const auth = getAuth(app);
 const db = getFirestore(app);
 emailjs.init({ publicKey: "OljGg1PDvDB3wUMIk" });
@@ -90,9 +90,15 @@ const placeOrder = async () => {
         }
 
         const authUser = await getResolvedUser();
-        let userId = authUser?.uid || localStorage.getItem("userId") || "guest";
-        let customerName = authUser?.displayName || localStorage.getItem("customerName") || "";
-        let customerEmail = authUser?.email || localStorage.getItem("customerEmail") || "";
+        if (!authUser || authUser.email === "admin@ecomstore.com") {
+            const msgEl = document.getElementById("statusMsg");
+            hideOrderLoader("Sign In Required", "ℹ");
+            if (msgEl) msgEl.innerText = "Please sign in to complete and save your order.";
+            return;
+        }
+        let userId = authUser.uid;
+        let customerName = authUser.displayName || localStorage.getItem("customerName") || "";
+        let customerEmail = authUser.email || localStorage.getItem("customerEmail") || "";
 
         if (userId && userId !== "guest") {
             try {
@@ -135,11 +141,10 @@ const placeOrder = async () => {
 
         localStorage.removeItem("products");
         localStorage.removeItem("TotalPrice");
-        localStorage.removeItem("pendingOrderId");
     } catch (error) {
         console.error("Order confirmation error:", error);
         hideOrderLoader();
-        showPopup(error.message || "Could not save order", "error");
+        showPopup(getFriendlyError(error, "Could not save your order. Please try again."), "error");
     }
 };
 

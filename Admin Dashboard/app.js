@@ -3,7 +3,7 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/13.0.
 import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js";
 import { showPopup } from './theme.js';
 
-const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig)
+const app = (getApps().find(a => a.name === "admin-app") || initializeApp(firebaseConfig, "admin-app"))
 const db = getFirestore(app)
 
 let users = document.getElementById("users")
@@ -120,19 +120,22 @@ async function getAllRecentOrder() {
     const latestThree = withNumbers.slice(-3).reverse();
 
     latestThree.forEach(({ orderNo, data: item }) => {
-        const status = (item.orderStatus || "pending").toString().toLowerCase()
-        const statusClass = status === "complete" || status === "completed"
+        const statusRaw = (item.orderStatus || "pending").toString().trim()
+        const status = statusRaw.toLowerCase()
+        const statusClass = (status.includes("complete") || status.includes("deliver") || status.includes("done"))
             ? "complete"
-            : status === "cancel" || status === "cancelled"
-                ? "cancel"
-                : "pending"
+            : (status.includes("accept") || status.includes("process") || status.includes("continue") || status.includes("ship"))
+                ? "accept"
+                : (status.includes("cancel") || status.includes("reject"))
+                    ? "cancel"
+                    : "pending"
 
         recentOrder.innerHTML += `
         <tr>
             <th>#${orderNo}</th>
             <th>${item.customerName || item.userId || "Guest"}</th>
             <th>${formatDollar(item.totalPrice)}</th>
-            <th class="${statusClass}">${item.orderStatus || "pending"}</th>
+            <th><span class="ecom-status-pill ecom-st-${statusClass}"><span class="ecom-st-dot"></span>${statusRaw}</span></th>
         </tr>
         `
     });

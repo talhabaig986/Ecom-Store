@@ -4,7 +4,7 @@ import { getFirestore, collection, getDocs, getDoc, doc, updateDoc } from "https
 import emailjs from "https://cdn.jsdelivr.net/npm/@emailjs/browser@4/+esm";
 import { showPopup } from "./theme.js";
 
-const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig)
+const app = (getApps().find(a => a.name === "admin-app") || initializeApp(firebaseConfig, "admin-app"))
 const db = getFirestore(app)
 let orderdata = document.getElementById("orderdata")
 let body = document.getElementById("body")
@@ -112,7 +112,7 @@ const getAllOrder = async () => {
 
 function viewItem(index) {
     const modalElement = document.getElementById('viewDetails');
-    const myModal = bootstrap.Modal.getOrCreateInstance(modalElement);
+    const myModal = (typeof bootstrap.Modal.getOrCreateInstance === 'function' ? bootstrap.Modal.getOrCreateInstance(modalElement) : (bootstrap.Modal.getInstance(modalElement) || new bootstrap.Modal(modalElement)));
     myModal.show();
 
     const products = Array.isArray(orderList[index]?.products) ? orderList[index].products : [];
@@ -160,7 +160,7 @@ function viewItem(index) {
 
 function ViewOrderStatus(orderId, status) {
     const modalElement = document.getElementById('upateOrder');
-    const myModal = bootstrap.Modal.getOrCreateInstance(modalElement);
+    const myModal = (typeof bootstrap.Modal.getOrCreateInstance === 'function' ? bootstrap.Modal.getOrCreateInstance(modalElement) : (bootstrap.Modal.getInstance(modalElement) || new bootstrap.Modal(modalElement)));
     myModal.show();
     let orderStatus = document.getElementById("orderStatus")
     orderStatus.value = status
@@ -218,7 +218,7 @@ async function updateOrder() {
 
     getAllOrder();
     const modalElement = document.getElementById('upateOrder');
-    const myModal = bootstrap.Modal.getOrCreateInstance(modalElement);
+    const myModal = (typeof bootstrap.Modal.getOrCreateInstance === 'function' ? bootstrap.Modal.getOrCreateInstance(modalElement) : (bootstrap.Modal.getInstance(modalElement) || new bootstrap.Modal(modalElement)));
     myModal.hide();
 }
 

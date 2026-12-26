@@ -1,10 +1,11 @@
-import { showPopup } from "./toast.js";
+import { showPopup, showAuthPromptModal } from "./toast.js";
 import { firebaseConfig } from './firebase_config.js'
 import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js";
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js";
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js";
 import { getFirestore, doc, getDoc, getDocs, collection, query, where, orderBy } from 'https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js';
 
-const app = initializeApp(firebaseConfig)
+const app = (getApps().find(a => a.name === "user-app") || initializeApp(firebaseConfig, "user-app"))
+const auth = getAuth(app)
 const db = getFirestore(app)
 
 const url = new URLSearchParams(location.search)
@@ -69,6 +70,13 @@ async function getAllProducts() {
 getAllProducts()
 
 async function AddToCard(id) {
+    if (!auth.currentUser || auth.currentUser.email === "admin@ecomstore.com") {
+        showAuthPromptModal({
+            title: "Sign in to buy",
+            message: "Please sign in or create an account to add products to your cart and place orders."
+        });
+        return;
+    }
     var previousData = JSON.parse(localStorage.getItem("products")) || []
     const productRef = doc(db, "Products", id);
     const productSnap = await getDoc(productRef);
@@ -91,3 +99,17 @@ async function AddToCard(id) {
 }
 
 window.AddToCard = AddToCard
+
+// Strict Guest Mode: Guests can only view products & prices.
+// Block Cart, My Orders, and any protected link until signed in / registered.
+document.addEventListener("click", (e) => {
+    const link = e.target.closest('a[href*="AddToCard.html"], a[href*="myOrders.html"]');
+    if (!link) return;
+    if (!auth.currentUser || auth.currentUser.email === "admin@ecomstore.com") {
+        e.preventDefault();
+        showAuthPromptModal({
+            title: "Account required",
+            message: "Please sign in or register to view your cart and orders."
+        });
+    }
+});

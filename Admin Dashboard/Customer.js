@@ -3,7 +3,7 @@ import { firebaseConfig } from './config/firebase_config.js'
 import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js";
 import { getFirestore, collection, where, getDocs, query, doc, updateDoc } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js";
 
-const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig)
+const app = (getApps().find(a => a.name === "admin-app") || initializeApp(firebaseConfig, "admin-app"))
 const db = getFirestore(app)
 
 let userTable = document.getElementById("userTable")

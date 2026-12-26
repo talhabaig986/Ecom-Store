@@ -1,0 +1,1989 @@
+/* ECOM Store - consistent blue / navy refinement. */
+:root{--ink:#142238;--ink-soft:#30445c;--muted:#6b7b8f;--muted-2:#94a1b2;--canvas:#f5f8fc;--surface:#fff;--surface-2:#f8fbff;--line:#e3eaf2;--brand:#1769e0;--brand-dark:#1454b8;--brand-soft:#eaf3ff;--teal:#0f9b8e;--teal-soft:#e6f7f4;--grad:linear-gradient(135deg,#1769e0,#0ea5e9);--shadow-sm:0 2px 5px #14223808,0 12px 28px -18px #14223825;--shadow-md:0 25px 55px -32px #14223838}
+body{background-color:var(--canvas)!important;background-image:radial-gradient(760px 420px at 100% -10%,rgba(23,105,224,.08),transparent 62%),radial-gradient(620px 400px at -10% 24%,rgba(15,155,142,.07),transparent 60%)!important}
+.btn-store-primary{background:linear-gradient(135deg,#1769e0,#0ea5e9)!important;box-shadow:0 14px 28px -15px rgba(23,105,224,.65)!important;border-radius:11px!important}
+.btn-store-primary:hover{box-shadow:0 18px 30px -14px rgba(23,105,224,.7)!important}
+.btn-store-google{display:flex!important;align-items:center!important;justify-content:center!important;gap:11px!important;background:#fff!important;border:1px solid #dce4ee!important;border-radius:11px!important;color:#26364a!important;font-weight:700!important;box-shadow:0 3px 10px #14223808!important}
+.btn-store-google:hover{border-color:#a9c8ed!important;background:#fafdff!important;box-shadow:0 8px 20px #1769e014!important}
+.btn-store-google svg{width:19px!important;height:19px!important;flex:none!important}
+.auth-body{background-image:radial-gradient(620px 420px at 88% 4%,rgba(23,105,224,.12),transparent 62%),radial-gradient(560px 400px at 6% 96%,rgba(15,155,142,.09),transparent 60%),linear-gradient(rgba(16,19,34,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(16,19,34,.025) 1px,transparent 1px)!important}
+.auth-page::before{background:radial-gradient(circle,rgba(23,105,224,.12),transparent 68%)!important}
+.auth-card{border:1px solid #e4eaf2!important;border-radius:22px!important;box-shadow:0 28px 65px -36px rgba(16,35,58,.28)!important}
+.auth-card::before{background:linear-gradient(90deg,#1769e0,#0ea5e9)!important}
+.auth-card h1{font-family:Manrope,'DM Sans',sans-serif!important;font-weight:800!important;letter-spacing:-1.1px!important}
+.auth-glyph{background:linear-gradient(135deg,#10243a,#1769e0)!important}
+.auth-field input:focus{border-color:#1769e0!important;box-shadow:0 0 0 4px rgba(23,105,224,.12)!important}
+.pw-toggle-btn:hover{background:#eaf3ff!important;color:#1769e0!important}
+.auth-links a{color:#1454b8!important}.auth-links a:hover{color:#1769e0!important}
+.store-navbar{background:rgba(255,255,255,.94)!important;border:1px solid #e6ebf2!important;box-shadow:0 10px 30px #1422380a!important;backdrop-filter: none !important}
+.brand-mark{background:linear-gradient(135deg,#10243a,#1769e0)!important;color:white!important;border-radius:11px!important}
+.nav-pill-btn{border-radius:10px!important;background:#edf5ff!important;color:#1454b8!important}
+.nav-pill-btn:hover,.cat-btn.active{background:#1769e0!important;color:#fff!important}
+.category-panel,.product-card,.orders-table-card,.auth-card,.order-done-card{border-color:#e5ebf2!important;box-shadow:0 12px 34px #1422380a!important}
+.cat-btn.active{box-shadow:0 8px 18px #1769e02c!important}
+.product-card{border-radius:16px!important;overflow:hidden!important;transition:transform .22s ease,box-shadow .22s ease!important}
+.product-card:hover{transform:translateY(-5px)!important;box-shadow:0 20px 38px #14223816!important}
+.btn-add-cart,.btn-pay{background:linear-gradient(135deg,#1769e0,#0ea5e9)!important;box-shadow:0 10px 22px #1769e02b!important;border-radius:10px!important}
+.btn-add-cart:hover,.btn-pay:hover{filter:brightness(1.05)!important}
+input,select,textarea{border-color:#dce4ed!important;border-radius:10px!important}
+input:focus,select:focus,textarea:focus{border-color:#1769e0!important;box-shadow:0 0 0 4px #1769e018!important;outline:0!important}
+table thead th{background:#edf4fb!important;color:#42566d!important}
+@media(max-width:650px){.auth-card{border-radius:18px!important}.store-navbar{width:calc(100% - 20px)!important;margin-top:10px!important}}
+
+.auth-page{width:100%;padding:12px 0 26px}.auth-layout{position:relative;z-index:1;width:min(1120px,100%);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:stretch;margin:auto}
+.auth-aside{position:relative;isolation:isolate;min-height:590px;padding:42px 38px 28px;border-radius:26px;overflow:hidden;background:linear-gradient(145deg,#10243a 0%,#163e63 58%,#1769e0 120%);color:#fff;box-shadow:0 28px 60px #10243a24;display:flex;flex-direction:column;justify-content:space-between;animation:authAsideIn .7s cubic-bezier(.22,.8,.28,1) both}
+.auth-aside:before{content:"";position:absolute;z-index:-1;width:420px;height:420px;border:1px solid #ffffff1c;border-radius:50%;right:-160px;top:-165px;box-shadow:0 0 0 34px #ffffff08,0 0 0 76px #ffffff06}.auth-aside:after{content:"";position:absolute;z-index:-1;width:280px;height:280px;border-radius:50%;left:-155px;bottom:-160px;background:#0ea5e927;filter: none}
+.auth-aside-content{display:flex;flex-direction:column;min-height:100%}.auth-kicker{display:flex;align-items:center;gap:9px;color:#c5ddf4;font-size:10px;font-weight:800;letter-spacing:1.8px}.auth-kicker i{width:7px;height:7px;background:#52d4b5;border-radius:50%;box-shadow:0 0 0 5px #52d4b51e}
+.auth-aside h2{margin:30px 0 15px;color:#fff;font:800 clamp(31px,3.4vw,43px)/1.13 Manrope,sans-serif;letter-spacing:-1.8px}.auth-aside h2 em{font-style:normal;color:#8fd2ff}.auth-aside-content>p{max-width:400px;color:#d3e1ef;font-size:13px;line-height:1.85}
+.auth-art{position:relative;min-height:255px;flex:1;display:grid;place-items:center;margin:15px -8px 8px}.auth-art-glow{position:absolute;width:230px;height:190px;border-radius:50%;background:#69c4ff2c;filter: none}.auth-art-ring{position:absolute;border:1px solid #ffffff27;border-radius:50%}.ring-a{width:280px;height:170px;transform:rotate(-22deg)}.ring-b{width:200px;height:255px;transform:rotate(37deg)}
+.auth-shopping-bag{position:relative;width:142px;height:158px;border-radius:17px 17px 25px 25px;background:linear-gradient(145deg,#f9fcff,#c7e5ff);box-shadow:0 25px 40px #061d3555;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:#174773;transform:rotate(-6deg);animation:authFloat 5s ease-in-out infinite}.auth-shopping-bag .bag-handle{position:absolute;width:55px;height:36px;border:7px solid #b5d8fa;border-bottom:0;border-radius:30px 30px 0 0;top:-27px}.auth-shopping-bag svg{width:55px;height:55px;fill:none;stroke:#1769e0;stroke-width:2.7;stroke-linecap:round;stroke-linejoin:round}.auth-shopping-bag b{font:800 12px Manrope;letter-spacing:2px}
+.auth-float-card{position:absolute;z-index:2;display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid #ffffff48;border-radius:12px;background:#ffffffed;color:#193451;box-shadow:0 15px 30px #061d352c;animation:authFloat 5.6s ease-in-out infinite}.auth-float-card>span{width:31px;height:31px;border-radius:9px;display:grid;place-items:center;background:#e7f4ff;color:#1769e0;font-weight:900}.auth-float-card b,.auth-float-card small{display:block}.auth-float-card b{font-size:10px}.auth-float-card small{margin-top:3px;color:#8190a1;font-size:9px}.float-card-one{top:32px;right:0}.float-card-two{bottom:29px;left:-4px;animation-delay:-2s}
+.auth-aside-foot{display:flex;align-items:center;gap:10px;color:#9ab9d6;font-size:9px;font-weight:800;letter-spacing:1.7px}.auth-aside-foot span:first-child{color:#fff}.auth-aside-foot div{height:1px;width:35px;background:#ffffff55}.auth-layout .auth-card{width:100%;max-width:none;margin:0;align-self:center;animation:authCardIn .7s cubic-bezier(.22,.8,.28,1) .08s both}
+.auth-art-register .register-card{position:absolute;width:156px;height:178px;border-radius:14px;padding:17px;box-shadow:0 22px 40px #071e354d}.register-card-back{background:linear-gradient(145deg,#bfe4ff,#6fb9ef);color:#15446d;transform:rotate(-10deg) translate(-35px,0)}.register-card-back span{font-size:8px;letter-spacing:1.5px;font-weight:800}.register-card-back b{display:block;margin-top:24px;font:800 18px/1.25 Manrope}.register-card-back i{position:absolute;right:14px;bottom:10px;font-style:normal;font-size:24px}.register-card-front{background:#fff;color:#183b5d;transform:rotate(8deg) translate(40px,7px);display:flex;flex-direction:column;justify-content:center}.register-check{width:31px;height:31px;background:#e6f8f0;color:#13946a;border-radius:50%;display:grid;place-items:center;font-weight:900}.register-card-front>b{margin-top:13px;font:800 13px Manrope}.register-card-front>small{margin-top:5px;color:#8493a3;font-size:9px;line-height:1.5}.register-progress{height:5px;border-radius:20px;background:#e8f0f8;margin-top:16px;overflow:hidden}.register-progress i{display:block;width:74%;height:100%;background:linear-gradient(90deg,#1769e0,#0ea5e9);border-radius:20px}.register-float{bottom:10px;right:1px}
+.reset-shield{position:relative;width:150px;height:170px;display:grid;place-items:center;filter:drop-shadow(0 20px 22px #071e3555);animation:authFloat 5s ease-in-out infinite}.reset-shield svg{width:140px;height:150px;fill:#eaf6ff;stroke:#1769e0;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.reset-float{right:0;bottom:31px}
+@keyframes authFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}@keyframes authAsideIn{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}@keyframes authCardIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media(max-width:900px){.auth-layout{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:17px}.auth-aside{padding:30px 25px;min-height:560px}.auth-aside h2{font-size:32px}.auth-card{padding:34px 27px 26px}}
+@media(max-width:700px){.auth-layout{grid-template-columns:1fr;max-width:520px;gap:16px}.auth-aside{min-height:270px;padding:25px 24px 18px;border-radius:20px}.auth-aside h2{margin:17px 0 8px;font-size:28px}.auth-aside-content>p{font-size:12px;max-width:480px}.auth-art{min-height:110px;max-height:120px;margin:7px 0}.auth-shopping-bag{width:72px;height:78px;border-radius:10px}.auth-shopping-bag svg{width:30px;height:30px}.auth-shopping-bag b{font-size:8px}.auth-shopping-bag .bag-handle{width:32px;height:20px;border-width:4px;top:-16px}.auth-art-glow{width:120px;height:90px}.ring-a{width:150px;height:80px}.ring-b{width:110px;height:135px}.auth-float-card{padding:7px 9px;gap:7px}.auth-float-card>span{width:24px;height:24px}.auth-float-card b{font-size:8px}.auth-float-card small{font-size:7px}.float-card-one{top:3px;right:4px}.float-card-two{bottom:2px;left:2px}.auth-aside-foot{margin-top:5px}.register-card{transform:scale(.62)!important}.register-float,.reset-float{display:none}.auth-layout .auth-card{padding:30px 22px 24px}.auth-page{padding-top:4px}}
+@media(prefers-reduced-motion:reduce){
+    .auth-aside,.auth-layout .auth-card,.auth-shopping-bag,.auth-float-card,.reset-shield{
+        animation-duration:.35s!important;
+        animation-iteration-count:1!important;
+    }
+}
+
+.store-navbar{overflow:visible!important}.store-navbar .dropdown{position:relative}.store-navbar .dropdown-menu{min-width:210px;max-width:calc(100vw - 24px);z-index:2100}.store-navbar .dropdown-menu.viewport-safe-menu{position:fixed!important;inset:var(--safe-menu-top) auto auto var(--safe-menu-left)!important;left:var(--safe-menu-left)!important;right:auto!important;top:var(--safe-menu-top)!important;transform:none!important;margin:0!important}.store-navbar .dropdown-menu.viewport-safe-menu.show{animation:menuIn .18s ease both}
+@media(max-width:520px){.store-navbar{gap:8px!important;padding:9px 10px!important}.store-brand{gap:8px}.store-brand h1{font-size:13px!important;max-width:35vw!important}.store-nav-actions{gap:7px}.nav-pill-btn{padding:9px 10px;font-size:11px}.user-avatar-img{width:36px;height:36px}}
+
+
+
+/* ==========================================================
+   ECOM STORE AUTH — BALANCED / COMPACT LAYOUT
+   Keeps every auth screen inside the viewport without oversized panels.
+   ========================================================== */
+body.auth-body {
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    min-height: 0 !important;
+    max-height: 100svh;
+    overflow: hidden !important;
+    padding: 10px 20px !important;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+body.auth-body .auth-top {
+    flex: 0 0 38px;
+    height: 38px;
+    min-height: 38px;
+    width: min(1000px, 100%);
+    margin: 0 auto 8px !important;
+}
+
+body.auth-body .auth-glyph {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+}
+
+body.auth-body .auth-brand {
+    font-size: 15px;
+    gap: 10px;
+}
+
+body.auth-body .auth-page {
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: 0;
+    height: auto;
+    padding: 0;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+}
+
+body.auth-body .auth-layout {
+    width: min(1000px, 100%);
+    height: min(480px, 100%);
+    max-height: 100%;
+    min-height: 0;
+    margin: auto;
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+    gap: 20px;
+    align-items: stretch;
+}
+
+body.auth-body .auth-aside {
+    height: 100%;
+    min-height: 0 !important;
+    max-height: 100%;
+    padding: 25px 27px 20px;
+    border-radius: 19px;
+    justify-content: flex-start;
+}
+
+body.auth-body .auth-aside-content {
+    min-height: 0;
+    height: 100%;
+}
+
+body.auth-body .auth-kicker {
+    font-size: 9px;
+    letter-spacing: 1.35px;
+}
+
+body.auth-body .auth-aside h2 {
+    margin: 20px 0 9px;
+    font-size: clamp(27px, 2.55vw, 33px);
+    line-height: 1.12;
+    letter-spacing: -1.2px;
+}
+
+body.auth-body .auth-aside-content > p {
+    max-width: 355px;
+    margin: 0;
+    font-size: 11.5px;
+    line-height: 1.65;
+}
+
+body.auth-body .auth-art {
+    flex: 1 1 auto;
+    min-height: 135px;
+    max-height: 205px;
+    margin: 7px -4px 3px;
+}
+
+body.auth-body .auth-art-glow {
+    width: 185px;
+    height: 150px;
+}
+
+body.auth-body .auth-art-ring.ring-a {
+    width: 220px;
+    height: 135px;
+}
+
+body.auth-body .auth-art-ring.ring-b {
+    width: 165px;
+    height: 205px;
+}
+
+body.auth-body .auth-shopping-bag {
+    width: 112px;
+    height: 126px;
+    border-radius: 14px 14px 20px 20px;
+    gap: 4px;
+}
+
+body.auth-body .auth-shopping-bag .bag-handle {
+    width: 45px;
+    height: 29px;
+    border-width: 6px;
+    top: -22px;
+}
+
+body.auth-body .auth-shopping-bag svg {
+    width: 43px;
+    height: 43px;
+}
+
+body.auth-body .auth-shopping-bag b {
+    font-size: 10px;
+}
+
+body.auth-body .auth-float-card {
+    padding: 9px 11px;
+    gap: 8px;
+    border-radius: 10px;
+}
+
+body.auth-body .auth-float-card > span {
+    width: 27px;
+    height: 27px;
+    border-radius: 8px;
+}
+
+body.auth-body .auth-float-card b { font-size: 9px; }
+body.auth-body .auth-float-card small { font-size: 8px; }
+body.auth-body .float-card-one { top: 15px; right: 0; }
+body.auth-body .float-card-two { bottom: 12px; left: 0; }
+
+body.auth-body .auth-aside-foot {
+    margin-top: auto;
+    padding-top: 6px;
+    font-size: 8px;
+    letter-spacing: 1.35px;
+}
+
+body.auth-body .auth-layout .auth-card {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    max-height: 100%;
+    min-height: 0;
+    height: auto;
+    margin: 0;
+    padding: 25px 29px 22px;
+    align-self: center;
+    overflow: hidden;
+}
+
+body.auth-body .auth-card h1 {
+    margin: 0 0 4px;
+    font-size: clamp(27px, 2.7vw, 33px);
+    line-height: 1.1;
+    letter-spacing: -1.15px;
+}
+
+body.auth-body .auth-card .subtitle {
+    margin: 0 0 15px;
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+body.auth-body .auth-field {
+    margin-bottom: 9px;
+}
+
+body.auth-body .auth-field label {
+    margin-bottom: 4px;
+    font-size: 10.5px;
+}
+
+body.auth-body .auth-field input[type="email"],
+body.auth-body .auth-field input[type="text"],
+body.auth-body .auth-field input[type="password"] {
+    width: 100%;
+    height: 40px;
+    min-height: 40px;
+    padding: 0 12px;
+    border-radius: 9px;
+    font-size: 12px;
+}
+
+body.auth-body .password-wrapper input {
+    padding-right: 45px !important;
+}
+
+body.auth-body .pw-toggle-btn {
+    width: 34px;
+    height: 34px;
+    right: 3px;
+}
+
+body.auth-body .upload-row {
+    gap: 8px;
+}
+
+body.auth-body .upload-row input[type="file"] {
+    height: 38px;
+    min-height: 38px;
+    padding: 4px 7px;
+    font-size: 10px;
+}
+
+body.auth-body .upload-row input[type="file"]::file-selector-button {
+    padding: 6px 9px;
+    font-size: 9px;
+}
+
+body.auth-body #imageView {
+    width: 40px !important;
+    height: 40px !important;
+}
+
+body.auth-body .auth-grid {
+    gap: 0 11px;
+}
+
+body.auth-body .auth-grid .span-2 {
+    grid-column: span 2;
+}
+
+body.auth-body .auth-card .btn-store-primary,
+body.auth-body .auth-card .btn-store-google {
+    width: 100%;
+    min-height: 41px;
+    height: 41px;
+    margin-top: 3px;
+    border-radius: 9px;
+    font-size: 12px;
+}
+
+body.auth-body .auth-links {
+    margin-top: 10px;
+    padding-top: 9px;
+    font-size: 10.5px;
+    line-height: 1.4;
+    gap: 8px 12px;
+}
+
+/* The registration page has more fields, so give its card a little more room. */
+body.auth-signup .auth-layout {
+    height: min(500px, 100%);
+}
+body.auth-signup .auth-layout .auth-card {
+    padding-top: 19px;
+    padding-bottom: 17px;
+}
+body.auth-signup .auth-card .subtitle {
+    margin-bottom: 10px;
+}
+body.auth-signup .auth-field {
+    margin-bottom: 6px;
+}
+body.auth-signup .auth-card .auth-links {
+    margin-top: 7px;
+    padding-top: 7px;
+}
+
+/* Keep the left artwork restrained: it supports the form instead of competing with it. */
+body.auth-body .auth-art-register .register-card {
+    width: 128px;
+    height: 145px;
+    padding: 13px;
+}
+body.auth-body .register-card-back b { margin-top: 18px; font-size: 15px; }
+body.auth-body .register-card-front > b { margin-top: 10px; font-size: 11px; }
+body.auth-body .register-card-front > small { font-size: 8px; }
+body.auth-body .register-check { width: 26px; height: 26px; }
+
+/* Tablet and narrow desktop: reduce the artwork area before switching to mobile. */
+@media (max-width: 900px) and (min-width: 701px) {
+    body.auth-body { padding-left: 14px !important; padding-right: 14px !important; }
+    body.auth-body .auth-layout { width: min(850px, 100%); gap: 14px; }
+    body.auth-body .auth-aside { padding: 20px 19px 17px; }
+    body.auth-body .auth-aside h2 { font-size: 27px; margin-top: 16px; }
+    body.auth-body .auth-layout .auth-card { padding-left: 22px; padding-right: 22px; }
+}
+
+/* Mobile: small brand strip + a compact form, all within the viewport. */
+@media (max-width: 700px) {
+    body.auth-body {
+        padding: 8px 10px !important;
+    }
+    body.auth-body .auth-top {
+        flex-basis: 33px;
+        height: 33px;
+        min-height: 33px;
+        width: 100%;
+        margin-bottom: 7px !important;
+    }
+    body.auth-body .auth-glyph { width: 30px; height: 30px; }
+    body.auth-body .auth-brand { font-size: 13px; }
+    body.auth-body .auth-layout {
+        width: min(500px, 100%);
+        height: 100%;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: 66px minmax(0, 1fr);
+        gap: 7px;
+    }
+    body.auth-body .auth-aside {
+        height: 66px;
+        min-height: 0 !important;
+        padding: 9px 14px;
+        border-radius: 13px;
+        justify-content: center;
+    }
+    body.auth-body .auth-aside-content { height: auto; min-height: 0; }
+    body.auth-body .auth-kicker { font-size: 7.5px; letter-spacing: 1px; }
+    body.auth-body .auth-aside h2 {
+        margin: 4px 0 0;
+        font-size: 19px;
+        line-height: 1.08;
+        letter-spacing: -.6px;
+    }
+    body.auth-body .auth-aside-content > p,
+    body.auth-body .auth-art,
+    body.auth-body .auth-aside-foot { display: none !important; }
+    body.auth-body .auth-layout .auth-card {
+        width: 100%;
+        height: 100%;
+        max-height: 100%;
+        min-height: 0;
+        padding: 15px 17px 13px;
+        border-radius: 15px;
+        overflow: hidden;
+        align-self: stretch;
+    }
+    body.auth-body .auth-card h1 { font-size: 25px; }
+    body.auth-body .auth-card .subtitle { margin-bottom: 9px; font-size: 10.5px; }
+    body.auth-body .auth-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0 8px;
+    }
+    body.auth-body .auth-grid .span-2 { grid-column: span 2; }
+    body.auth-body .auth-field { margin-bottom: 6px; }
+    body.auth-body .auth-field label { margin-bottom: 3px; font-size: 9.5px; }
+    body.auth-body .auth-field input[type="email"],
+    body.auth-body .auth-field input[type="text"],
+    body.auth-body .auth-field input[type="password"] {
+        height: 36px;
+        min-height: 36px;
+        padding: 0 9px;
+        font-size: 10.5px;
+    }
+    body.auth-body .password-wrapper input { padding-right: 40px !important; }
+    body.auth-body .pw-toggle-btn { width: 30px; height: 30px; }
+    body.auth-body .upload-row input[type="file"] { height: 34px; min-height: 34px; font-size: 8.5px; }
+    body.auth-body .upload-row input[type="file"]::file-selector-button { padding: 5px 6px; font-size: 8px; }
+    body.auth-body #imageView { width: 34px !important; height: 34px !important; }
+    body.auth-body .auth-card .btn-store-primary,
+    body.auth-body .auth-card .btn-store-google {
+        min-height: 36px;
+        height: 36px;
+        margin-top: 3px;
+        font-size: 10.5px;
+    }
+    body.auth-body .auth-links {
+        margin-top: 7px;
+        padding-top: 6px;
+        font-size: 9.5px;
+    }
+    body.auth-signup .auth-layout .auth-card { padding-top: 12px; padding-bottom: 10px; }
+    body.auth-signup .auth-card h1 { font-size: 23px; }
+    body.auth-signup .auth-card .subtitle { margin-bottom: 6px; }
+    body.auth-signup .auth-field { margin-bottom: 4px; }
+}
+
+@media (max-height: 650px) and (min-width: 701px) {
+    body.auth-body .auth-layout { height: min(430px, 100%); }
+    body.auth-body .auth-aside { padding-top: 16px; padding-bottom: 14px; }
+    body.auth-body .auth-aside h2 { margin-top: 12px; font-size: 26px; }
+    body.auth-body .auth-aside-content > p { font-size: 10.5px; line-height: 1.45; }
+    body.auth-body .auth-art { max-height: 150px; min-height: 110px; }
+    body.auth-body .auth-layout .auth-card { padding-top: 17px; padding-bottom: 15px; }
+    body.auth-body .auth-field { margin-bottom: 6px; }
+    body.auth-body .auth-field input[type="email"],
+    body.auth-body .auth-field input[type="text"],
+    body.auth-body .auth-field input[type="password"] { height: 36px; min-height: 36px; }
+}
+
+@media (max-height: 620px) and (max-width: 700px) {
+    body.auth-body .auth-layout { grid-template-rows: 57px minmax(0, 1fr); gap: 5px; }
+    body.auth-body .auth-aside { height: 57px; padding: 6px 11px; }
+    body.auth-body .auth-aside h2 { font-size: 17px; }
+    body.auth-body .auth-layout .auth-card { padding: 9px 12px 8px; }
+    body.auth-body .auth-card h1 { font-size: 21px; }
+    body.auth-body .auth-card .subtitle { margin-bottom: 5px; }
+    body.auth-body .auth-field { margin-bottom: 3px; }
+    body.auth-body .auth-field input[type="email"],
+    body.auth-body .auth-field input[type="text"],
+    body.auth-body .auth-field input[type="password"] { height: 31px; min-height: 31px; }
+    body.auth-body .auth-card .btn-store-primary,
+    body.auth-body .auth-card .btn-store-google { height: 32px; min-height: 32px; }
+    body.auth-body .auth-links { margin-top: 4px; padding-top: 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.auth-body *, body.auth-body *::before, body.auth-body *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+/* ================================================================
+   ECOM STORE — Customer panel interaction & page animations
+   CSS-only; no Firebase/cart/order JavaScript behaviour is changed.
+   ================================================================ */
+@keyframes ecomPageEnter {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes ecomCardReveal {
+    0%   { opacity: 0; transform: translateY(26px) scale(.965); }
+    70%  { opacity: 1; }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes ecomCategoryReveal {
+    from { opacity: 0; transform: translateX(-12px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes ecomCartRowReveal {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes ecomSoftPop {
+    0% { transform: scale(.92); opacity: .65; }
+    65% { transform: scale(1.045); opacity: 1; }
+    100% { transform: scale(1); }
+}
+@keyframes ecomSuccessFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
+
+/* Store home and product catalogue: sections arrive in sequence. */
+body.page-home .store-container,
+body.page-catalog .store-container,
+body.page-cart .store-container,
+body.page-orders .orders-wrapper {
+    animation: ecomPageEnter .58s cubic-bezier(.2,.72,.25,1) both .08s;
+}
+body.page-home .category-panel {
+    animation: ecomPageEnter .62s cubic-bezier(.2,.72,.25,1) both .13s;
+}
+body.page-home .products-section > .section-header,
+body.page-catalog .catalog-head {
+    animation: ecomPageEnter .58s cubic-bezier(.2,.72,.25,1) both .18s;
+}
+body.page-home .category-buttons-row .cat-btn,
+body.page-catalog .category-buttons-row .cat-btn {
+    animation: ecomCategoryReveal .42s ease both;
+}
+body.page-home .category-buttons-row .cat-btn:nth-child(1),
+body.page-catalog .category-buttons-row .cat-btn:nth-child(1) { animation-delay: .16s; }
+body.page-home .category-buttons-row .cat-btn:nth-child(2),
+body.page-catalog .category-buttons-row .cat-btn:nth-child(2) { animation-delay: .20s; }
+body.page-home .category-buttons-row .cat-btn:nth-child(3),
+body.page-catalog .category-buttons-row .cat-btn:nth-child(3) { animation-delay: .24s; }
+body.page-home .category-buttons-row .cat-btn:nth-child(4),
+body.page-catalog .category-buttons-row .cat-btn:nth-child(4) { animation-delay: .28s; }
+body.page-home .category-buttons-row .cat-btn:nth-child(5),
+body.page-catalog .category-buttons-row .cat-btn:nth-child(5) { animation-delay: .32s; }
+body.page-home .category-buttons-row .cat-btn:nth-child(6),
+body.page-catalog .category-buttons-row .cat-btn:nth-child(6) { animation-delay: .36s; }
+body.page-home .category-buttons-row .cat-btn:nth-child(7),
+body.page-catalog .category-buttons-row .cat-btn:nth-child(7) { animation-delay: .40s; }
+body.page-home .category-buttons-row .cat-btn:nth-child(8),
+body.page-catalog .category-buttons-row .cat-btn:nth-child(8) { animation-delay: .44s; }
+
+/* Product cards reveal one by one, also replay when a category is selected. */
+body.page-home .cards-grid-4 .product-card,
+body.page-catalog .cards-grid-4 .product-card {
+    animation: ecomCardReveal .62s cubic-bezier(.2,.72,.25,1) both;
+    will-change: transform, opacity;
+}
+body.page-home .cards-grid-4 .product-card:nth-child(1),
+body.page-catalog .cards-grid-4 .product-card:nth-child(1) { animation-delay: .04s; }
+body.page-home .cards-grid-4 .product-card:nth-child(2),
+body.page-catalog .cards-grid-4 .product-card:nth-child(2) { animation-delay: .09s; }
+body.page-home .cards-grid-4 .product-card:nth-child(3),
+body.page-catalog .cards-grid-4 .product-card:nth-child(3) { animation-delay: .14s; }
+body.page-home .cards-grid-4 .product-card:nth-child(4),
+body.page-catalog .cards-grid-4 .product-card:nth-child(4) { animation-delay: .19s; }
+body.page-home .cards-grid-4 .product-card:nth-child(5),
+body.page-catalog .cards-grid-4 .product-card:nth-child(5) { animation-delay: .24s; }
+body.page-home .cards-grid-4 .product-card:nth-child(6),
+body.page-catalog .cards-grid-4 .product-card:nth-child(6) { animation-delay: .29s; }
+body.page-home .cards-grid-4 .product-card:nth-child(7),
+body.page-catalog .cards-grid-4 .product-card:nth-child(7) { animation-delay: .34s; }
+body.page-home .cards-grid-4 .product-card:nth-child(8),
+body.page-catalog .cards-grid-4 .product-card:nth-child(8) { animation-delay: .39s; }
+body.page-home .cards-grid-4 .product-card:nth-child(n+9),
+body.page-catalog .cards-grid-4 .product-card:nth-child(n+9) { animation-delay: .43s; }
+body.page-home .product-card:hover,
+body.page-catalog .product-card:hover {
+    transform: translateY(-7px) scale(1.012) !important;
+}
+body.page-home .product-card > img,
+body.page-catalog .product-card > img {
+    transition: transform .65s cubic-bezier(.2,.72,.25,1), filter .35s ease !important;
+}
+body.page-home .product-card:hover > img,
+body.page-catalog .product-card:hover > img {
+    transform: scale(1.075) !important;
+    filter: saturate(1.06);
+}
+body.page-home .btn-add-cart,
+body.page-catalog .btn-add-cart,
+body.page-cart .btn-pay {
+    transition: transform .2s ease, box-shadow .25s ease, filter .25s ease !important;
+}
+body.page-home .btn-add-cart:hover,
+body.page-catalog .btn-add-cart:hover,
+body.page-cart .btn-pay:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 13px 25px #1769e044 !important;
+}
+body.page-home .btn-add-cart:active,
+body.page-catalog .btn-add-cart:active,
+body.page-cart .btn-pay:active {
+    transform: scale(.96);
+}
+
+/* Cart: row-by-row arrival and responsive button feedback. */
+body.page-cart .cart-card {
+    animation: ecomPageEnter .62s cubic-bezier(.2,.72,.25,1) both .13s;
+}
+body.page-cart #addToCard > tbody:not(:first-of-type) > tr {
+    animation: ecomCartRowReveal .38s ease both;
+}
+body.page-cart #addToCard > tbody:not(:first-of-type) > tr:nth-child(2) { animation-delay: .05s; }
+body.page-cart #addToCard > tbody:not(:first-of-type) > tr:nth-child(3) { animation-delay: .10s; }
+body.page-cart #addToCard > tbody:not(:first-of-type) > tr:nth-child(4) { animation-delay: .15s; }
+body.page-cart #addToCard > tbody:not(:first-of-type) > tr:nth-child(5) { animation-delay: .20s; }
+body.page-cart #addToCard td img { transition: transform .35s ease, box-shadow .35s ease; }
+body.page-cart #addToCard tr:hover td img { transform: scale(1.06); box-shadow: 0 7px 15px #14223820; }
+body.page-cart .cart-actions { animation: ecomPageEnter .48s ease both .28s; }
+body.page-cart .icon-btn:hover { transform: translateY(-2px) scale(1.06); }
+
+/* Order history: rows gently enter and status tags remain easy to scan. */
+body.page-orders .orders-table-card {
+    animation: ecomPageEnter .6s cubic-bezier(.2,.72,.25,1) both .15s;
+}
+body.page-orders .orders-table tbody tr {
+    animation: ecomCartRowReveal .42s ease both;
+}
+body.page-orders .orders-table tbody tr:nth-child(1) { animation-delay: .08s; }
+body.page-orders .orders-table tbody tr:nth-child(2) { animation-delay: .13s; }
+body.page-orders .orders-table tbody tr:nth-child(3) { animation-delay: .18s; }
+body.page-orders .orders-table tbody tr:nth-child(4) { animation-delay: .23s; }
+body.page-orders .orders-table tbody tr:nth-child(5) { animation-delay: .28s; }
+body.page-orders .status-pill { transition: transform .2s ease, box-shadow .2s ease; }
+body.page-orders .status-pill:hover { transform: translateY(-2px); box-shadow: 0 5px 12px #14223816; }
+
+/* Order confirmation: clear entrance without constant distracting motion. */
+body.order-body .order-done-card {
+    animation: ecomPageEnter .68s cubic-bezier(.2,.72,.25,1) both .1s;
+}
+body.order-body .order-done-icon {
+    animation: ecomSoftPop .58s cubic-bezier(.2,.72,.25,1) both .28s;
+}
+body.order-body .order-actions a,
+body.order-body .order-actions button {
+    animation: ecomPageEnter .45s ease both .42s;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+body.order-body .order-actions a:hover,
+body.order-body .order-actions button:hover {
+    transform: translateY(-3px);
+}
+
+/* Dropdown, cart count and reduced-motion preference. */
+.store-navbar .cart-badge { transition: transform .2s ease; }
+.store-navbar a:hover .cart-badge { transform: scale(1.12); }
+.dropdown-menu.show { animation: ecomPageEnter .2s ease both; }
+@media (prefers-reduced-motion: reduce) {
+    body.page-home *, body.page-catalog *, body.page-cart *, body.page-orders *, body.order-body *,
+    body.page-home *::before, body.page-catalog *::before, body.page-cart *::before,
+    body.page-orders *::before, body.order-body *::before {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* Final balance pass: keep all authentication layouts compact and centered. */
+html:has(body.auth-body) {
+    width: 100%;
+    height: 100%;
+    overflow: hidden !important;
+}
+body.auth-compact .auth-layout {
+    width: min(920px, 100%);
+    grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr);
+    gap: 20px;
+}
+body.auth-compact .auth-layout .auth-card {
+    width: min(440px, 100%);
+    justify-self: center;
+}
+@media (max-width: 700px) {
+    body.auth-compact .auth-layout { width: min(500px, 100%); }
+    body.auth-compact .auth-layout .auth-card { width: 100%; }
+}
+
+
+/* ================================================================
+   ECOM STORE — final balanced layout + consistent motion system
+   Wider desktop composition; not a tiny centered form. Full-height auth.
+   ================================================================ */
+html:has(body.auth-body),
+body.auth-body {
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    min-height: 0 !important;
+    max-height: 100svh;
+    overflow: hidden !important;
+}
+body.auth-body {
+    padding: 13px clamp(24px, 4.1vw, 68px) !important;
+}
+body.auth-body .auth-top {
+    flex: 0 0 44px;
+    height: 44px;
+    min-height: 44px;
+    width: min(1400px, 100%);
+    margin: 0 auto 10px !important;
+}
+body.auth-body .auth-glyph { width: 38px; height: 38px; border-radius: 11px; }
+body.auth-body .auth-brand { font-size: 17px; gap: 11px; }
+body.auth-body .auth-page {
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: 0;
+    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 0;
+}
+body.auth-body .auth-layout {
+    width: min(1400px, 100%);
+    height: min(650px, 100%);
+    max-height: 100%;
+    min-height: 0;
+    margin: 0 auto;
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+    gap: clamp(18px, 2vw, 28px);
+    align-items: stretch;
+}
+body.auth-body .auth-aside {
+    height: 100%;
+    min-height: 0 !important;
+    max-height: 100%;
+    padding: clamp(27px, 3vw, 39px) clamp(26px, 3vw, 42px) 26px;
+    border-radius: 23px;
+    justify-content: flex-start;
+}
+body.auth-body .auth-kicker { font-size: 10px; letter-spacing: 1.55px; }
+body.auth-body .auth-aside h2 {
+    margin: 23px 0 12px;
+    font-size: clamp(32px, 3.1vw, 42px);
+    line-height: 1.12;
+    letter-spacing: -1.7px;
+}
+body.auth-body .auth-aside-content > p {
+    max-width: 440px;
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.75;
+}
+body.auth-body .auth-art {
+    flex: 1 1 auto;
+    min-height: 190px;
+    max-height: 285px;
+    margin: 14px -7px 9px;
+}
+body.auth-body .auth-art-glow { width: 245px; height: 205px; }
+body.auth-body .auth-art-ring.ring-a { width: 310px; height: 185px; }
+body.auth-body .auth-art-ring.ring-b { width: 225px; height: 285px; }
+body.auth-body .auth-shopping-bag {
+    width: 145px; height: 160px; border-radius: 18px 18px 25px 25px; gap: 7px;
+}
+body.auth-body .auth-shopping-bag .bag-handle { width: 57px; height: 36px; border-width: 7px; top: -27px; }
+body.auth-body .auth-shopping-bag svg { width: 58px; height: 58px; }
+body.auth-body .auth-shopping-bag b { font-size: 12px; }
+body.auth-body .auth-float-card { padding: 12px 14px; gap: 10px; border-radius: 12px; }
+body.auth-body .auth-float-card > span { width: 32px; height: 32px; border-radius: 9px; }
+body.auth-body .auth-float-card b { font-size: 10px; }
+body.auth-body .auth-float-card small { font-size: 9px; }
+body.auth-body .float-card-one { top: 23px; right: 0; }
+body.auth-body .float-card-two { bottom: 23px; left: 0; }
+body.auth-body .auth-aside-foot { margin-top: auto; padding-top: 10px; font-size: 9px; letter-spacing: 1.55px; }
+body.auth-body .auth-layout .auth-card {
+    width: 100%; max-width: none; min-width: 0;
+    max-height: 100%; min-height: 0; height: auto;
+    margin: 0; padding: clamp(29px, 3.2vw, 43px) clamp(30px, 3.3vw, 48px);
+    align-self: center; overflow: hidden; border-radius: 23px;
+}
+body.auth-body .auth-card h1 {
+    margin: 0 0 7px;
+    font-size: clamp(32px, 3.2vw, 43px);
+    line-height: 1.08; letter-spacing: -1.5px;
+}
+body.auth-body .auth-card .subtitle { margin: 0 0 21px; font-size: 14px; line-height: 1.5; }
+body.auth-body .auth-field { margin-bottom: 13px; }
+body.auth-body .auth-field label { margin-bottom: 6px; font-size: 12px; }
+body.auth-body .auth-field input[type="email"],
+body.auth-body .auth-field input[type="text"],
+body.auth-body .auth-field input[type="password"] {
+    width: 100%; height: 47px; min-height: 47px;
+    padding: 0 14px; border-radius: 10px; font-size: 14px;
+}
+body.auth-body .password-wrapper input { padding-right: 50px !important; }
+body.auth-body .pw-toggle-btn { width: 38px; height: 38px; right: 4px; }
+body.auth-body .upload-row { gap: 10px; }
+body.auth-body .upload-row input[type="file"] { height: 43px; min-height: 43px; padding: 5px 8px; font-size: 11px; }
+body.auth-body .upload-row input[type="file"]::file-selector-button { padding: 7px 11px; font-size: 10px; }
+body.auth-body #imageView { width: 46px !important; height: 46px !important; }
+body.auth-body .auth-grid { gap: 0 14px; }
+body.auth-body .auth-grid .span-2 { grid-column: span 2; }
+body.auth-body .auth-card .btn-store-primary,
+body.auth-body .auth-card .btn-store-google {
+    width: 100%; min-height: 47px; height: 47px;
+    margin-top: 5px; border-radius: 10px; font-size: 14px;
+}
+body.auth-body .auth-links { margin-top: 14px; padding-top: 12px; font-size: 12px; line-height: 1.45; gap: 10px 14px; }
+
+/* Signup needs more vertical room but keeps the same large two-column composition. */
+body.auth-signup .auth-layout { height: min(680px, 100%); }
+body.auth-signup .auth-layout .auth-card { padding-top: 25px; padding-bottom: 22px; }
+body.auth-signup .auth-card h1 { font-size: clamp(30px, 3vw, 39px); }
+body.auth-signup .auth-card .subtitle { margin-bottom: 13px; }
+body.auth-signup .auth-field { margin-bottom: 9px; }
+body.auth-signup .auth-field input[type="email"],
+body.auth-signup .auth-field input[type="text"],
+body.auth-signup .auth-field input[type="password"] { height: 43px; min-height: 43px; }
+body.auth-signup .auth-card .auth-links { margin-top: 9px; padding-top: 8px; }
+body.auth-body .auth-art-register .register-card { width: 153px; height: 175px; padding: 16px; }
+body.auth-body .register-card-back b { margin-top: 23px; font-size: 18px; }
+body.auth-body .register-card-front > b { margin-top: 12px; font-size: 12px; }
+body.auth-body .register-card-front > small { font-size: 9px; }
+body.auth-body .register-check { width: 31px; height: 31px; }
+
+/* Forgot-password uses a wider canvas too, rather than a narrow centered card. */
+body.auth-compact .auth-layout { width: min(1400px, 100%); }
+body.auth-compact .auth-layout .auth-card { width: 100%; max-width: none; justify-self: stretch; }
+
+/* Medium desktop and tablet */
+@media (max-width: 1050px) and (min-width: 701px) {
+    body.auth-body { padding-left: 22px !important; padding-right: 22px !important; }
+    body.auth-body .auth-layout { width: 100%; gap: 16px; height: min(610px, 100%); }
+    body.auth-body .auth-aside { padding: 25px 23px 20px; }
+    body.auth-body .auth-aside h2 { font-size: 31px; margin-top: 17px; }
+    body.auth-body .auth-aside-content > p { font-size: 11.5px; }
+    body.auth-body .auth-layout .auth-card { padding: 26px 26px; }
+    body.auth-body .auth-card h1 { font-size: 31px; }
+}
+
+/* Mobile keeps its one-column full-height form; desktop sizing never squeezes it. */
+@media (max-width: 700px) {
+    body.auth-body { padding: 8px 10px !important; }
+    body.auth-body .auth-top { flex-basis: 35px; height: 35px; min-height: 35px; width: 100%; margin-bottom: 7px !important; }
+    body.auth-body .auth-glyph { width: 31px; height: 31px; }
+    body.auth-body .auth-brand { font-size: 14px; }
+    body.auth-body .auth-layout { width: min(520px, 100%); height: 100%; grid-template-columns: minmax(0,1fr); grid-template-rows: 76px minmax(0,1fr); gap: 8px; }
+    body.auth-body .auth-aside { height: 76px; min-height: 0 !important; padding: 9px 15px; border-radius: 14px; justify-content: center; }
+    body.auth-body .auth-aside-content { height: auto; min-height: 0; }
+    body.auth-body .auth-kicker { font-size: 8px; letter-spacing: 1.1px; }
+    body.auth-body .auth-aside h2 { margin: 4px 0 0; font-size: 20px; line-height: 1.08; letter-spacing: -.6px; }
+    body.auth-body .auth-aside-content > p, body.auth-body .auth-art, body.auth-body .auth-aside-foot { display: none !important; }
+    body.auth-body .auth-layout .auth-card { width: 100%; height: 100%; max-height: 100%; min-height: 0; padding: 18px 18px 15px; border-radius: 17px; overflow: hidden; align-self: stretch; }
+    body.auth-body .auth-card h1 { font-size: 27px; }
+    body.auth-body .auth-card .subtitle { margin-bottom: 10px; font-size: 11px; }
+    body.auth-body .auth-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 9px; }
+    body.auth-body .auth-grid .span-2 { grid-column: span 2; }
+    body.auth-body .auth-field { margin-bottom: 7px; }
+    body.auth-body .auth-field label { margin-bottom: 3px; font-size: 10px; }
+    body.auth-body .auth-field input[type="email"], body.auth-body .auth-field input[type="text"], body.auth-body .auth-field input[type="password"] { height: 38px; min-height: 38px; padding: 0 10px; font-size: 11px; }
+    body.auth-body .password-wrapper input { padding-right: 42px !important; }
+    body.auth-body .pw-toggle-btn { width: 31px; height: 31px; }
+    body.auth-body .upload-row input[type="file"] { height: 35px; min-height: 35px; font-size: 9px; }
+    body.auth-body #imageView { width: 35px !important; height: 35px !important; }
+    body.auth-body .auth-card .btn-store-primary, body.auth-body .auth-card .btn-store-google { min-height: 39px; height: 39px; margin-top: 4px; font-size: 11px; }
+    body.auth-body .auth-links { margin-top: 8px; padding-top: 7px; font-size: 10px; }
+    body.auth-signup .auth-layout .auth-card { padding-top: 12px; padding-bottom: 10px; }
+    body.auth-signup .auth-card h1 { font-size: 24px; }
+    body.auth-signup .auth-card .subtitle { margin-bottom: 6px; }
+    body.auth-signup .auth-field { margin-bottom: 4px; }
+}
+@media (max-height: 700px) and (min-width: 701px) {
+    body.auth-body .auth-layout { height: min(570px, 100%); }
+    body.auth-signup .auth-layout { height: min(620px, 100%); }
+    body.auth-body .auth-aside { padding-top: 20px; padding-bottom: 16px; }
+    body.auth-body .auth-aside h2 { margin-top: 14px; font-size: 30px; }
+    body.auth-body .auth-art { min-height: 135px; max-height: 210px; }
+    body.auth-body .auth-layout .auth-card { padding-top: 20px; padding-bottom: 18px; }
+    body.auth-body .auth-field { margin-bottom: 7px; }
+    body.auth-body .auth-field input[type="email"], body.auth-body .auth-field input[type="text"], body.auth-body .auth-field input[type="password"] { height: 40px; min-height: 40px; }
+}
+
+/* Full entrance sequence plus meaningful movement on every authentication element. */
+body.auth-body .auth-aside { animation: ecomAsideArrive .78s cubic-bezier(.18,.78,.22,1) both; }
+body.auth-body .auth-kicker { animation: ecomFadeLift .55s ease both .10s; }
+body.auth-body .auth-aside h2 { animation: ecomFadeLift .62s ease both .18s; }
+body.auth-body .auth-aside-content > p { animation: ecomFadeLift .62s ease both .27s; }
+body.auth-body .auth-art { animation: ecomScaleArrive .7s cubic-bezier(.2,.75,.25,1) both .28s; }
+body.auth-body .auth-aside-foot { animation: ecomFadeLift .5s ease both .45s; }
+body.auth-body .auth-layout .auth-card { animation: ecomFormArrive .78s cubic-bezier(.18,.78,.22,1) both .08s; }
+body.auth-body .auth-card h1 { animation: ecomFadeLift .55s ease both .18s; }
+body.auth-body .auth-card .subtitle { animation: ecomFadeLift .55s ease both .24s; }
+body.auth-body .auth-field { animation: ecomFadeLift .48s ease both; }
+body.auth-body .auth-field:nth-of-type(1) { animation-delay: .27s; }
+body.auth-body .auth-field:nth-of-type(2) { animation-delay: .33s; }
+body.auth-body .auth-field:nth-of-type(3) { animation-delay: .39s; }
+body.auth-body .auth-field:nth-of-type(4) { animation-delay: .45s; }
+body.auth-body .auth-field:nth-of-type(5) { animation-delay: .51s; }
+body.auth-body .auth-field:nth-of-type(6) { animation-delay: .57s; }
+body.auth-body .auth-card .btn-store-primary { animation: ecomSoftPop .52s ease both .53s; }
+body.auth-body .auth-card .btn-store-google { animation: ecomFadeLift .52s ease both .59s; }
+body.auth-body .auth-links { animation: ecomFadeLift .5s ease both .65s; }
+body.auth-body .auth-art-ring.ring-a { animation: ecomOrbit 28s linear infinite; }
+body.auth-body .auth-art-ring.ring-b { animation: ecomOrbitReverse 35s linear infinite; }
+body.auth-body .auth-art-glow { animation: ecomGlowBreathe 4.8s ease-in-out infinite alternate; }
+body.auth-body .auth-shopping-bag { animation: ecomBagFloat 5s ease-in-out infinite; }
+body.auth-body .auth-float-card { animation: ecomFloatCard 5.4s ease-in-out infinite; }
+body.auth-body .auth-float-card.float-card-two { animation-delay: -2.5s; }
+body.auth-body .register-card-back { animation: ecomCardTilt 5.5s ease-in-out infinite; }
+body.auth-body .register-card-front { animation: ecomCardTiltReverse 5.9s ease-in-out infinite; }
+body.auth-body .register-float, body.auth-body .reset-float { animation: ecomFloatCard 5.2s ease-in-out infinite; }
+body.auth-body .reset-shield { animation: ecomBagFloat 4.8s ease-in-out infinite; }
+body.auth-body .auth-field input { transition: border-color .22s ease, box-shadow .22s ease, transform .22s ease, background .22s ease; }
+body.auth-body .auth-field input:focus { transform: translateY(-1px); }
+body.auth-body .auth-card button { transition: transform .22s ease, box-shadow .22s ease, filter .22s ease; }
+body.auth-body .auth-card button:not(.pw-toggle-btn):hover { transform: translateY(-2px); box-shadow: 0 10px 22px #1769e02b; }
+body.auth-body .auth-card button:not(.pw-toggle-btn):active { transform: scale(.985); }
+@keyframes ecomAsideArrive { from {opacity:0;transform:translateX(-30px)} to {opacity:1;transform:translateX(0)} }
+@keyframes ecomFormArrive { from {opacity:0;transform:translateX(34px) scale(.99)} to {opacity:1;transform:translateX(0) scale(1)} }
+@keyframes ecomFadeLift { from {opacity:0;transform:translateY(13px)} to {opacity:1;transform:translateY(0)} }
+@keyframes ecomScaleArrive { from {opacity:0;transform:scale(.91)} to {opacity:1;transform:scale(1)} }
+@keyframes ecomSoftPop { 0%{opacity:0;transform:scale(.94)} 70%{opacity:1;transform:scale(1.025)} 100%{opacity:1;transform:scale(1)} }
+@keyframes ecomOrbit { to {transform:rotate(338deg)} }
+@keyframes ecomOrbitReverse { to {transform:rotate(-338deg)} }
+@keyframes ecomGlowBreathe { from {opacity:.55;transform:scale(.88)} to {opacity:1;transform:scale(1.12)} }
+@keyframes ecomBagFloat { 0%,100%{transform:translateY(0) rotate(-2deg)} 50%{transform:translateY(-9px) rotate(1deg)} }
+@keyframes ecomFloatCard { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
+@keyframes ecomCardTilt { 0%,100%{transform:translate(-35px,0) rotate(-10deg)} 50%{transform:translate(-35px,-8px) rotate(-7deg)} }
+@keyframes ecomCardTiltReverse { 0%,100%{transform:translate(40px,7px) rotate(8deg)} 50%{transform:translate(40px,-2px) rotate(11deg)} }
+
+/* Make customer-store page animations consistent and visible on every panel. */
+body.page-home .store-navbar, body.page-catalog .store-navbar, body.page-cart .store-navbar, body.page-orders .store-navbar { animation: ecomFadeLift .48s ease both; }
+body.page-home .category-panel { animation: ecomFadeLift .56s ease both .08s; }
+body.page-home .products-section, body.page-catalog .store-container, body.page-cart .cart-card, body.page-orders .orders-wrapper { animation: ecomFadeLift .58s cubic-bezier(.2,.72,.25,1) both .13s; }
+body.page-home .products-section .section-header, body.page-catalog .catalog-head { animation: ecomFadeLift .5s ease both .18s; }
+body.page-home .category-buttons-row .cat-btn, body.page-catalog .category-buttons-row .cat-btn { animation: ecomCategoryReveal .42s ease both; }
+body.page-home .cards-grid-4 .product-card, body.page-catalog .cards-grid-4 .product-card { animation: ecomCardReveal .58s cubic-bezier(.2,.72,.25,1) both; }
+body.page-home .cards-grid-4 .product-card:nth-child(1), body.page-catalog .cards-grid-4 .product-card:nth-child(1) {animation-delay:.06s}
+body.page-home .cards-grid-4 .product-card:nth-child(2), body.page-catalog .cards-grid-4 .product-card:nth-child(2) {animation-delay:.12s}
+body.page-home .cards-grid-4 .product-card:nth-child(3), body.page-catalog .cards-grid-4 .product-card:nth-child(3) {animation-delay:.18s}
+body.page-home .cards-grid-4 .product-card:nth-child(4), body.page-catalog .cards-grid-4 .product-card:nth-child(4) {animation-delay:.24s}
+body.page-home .cards-grid-4 .product-card:nth-child(5), body.page-catalog .cards-grid-4 .product-card:nth-child(5) {animation-delay:.30s}
+body.page-home .cards-grid-4 .product-card:nth-child(6), body.page-catalog .cards-grid-4 .product-card:nth-child(6) {animation-delay:.36s}
+body.page-home .cards-grid-4 .product-card:nth-child(n+7), body.page-catalog .cards-grid-4 .product-card:nth-child(n+7) {animation-delay:.4s}
+body.page-home .product-card, body.page-catalog .product-card { transition: transform .28s ease, box-shadow .28s ease; }
+body.page-home .product-card:hover, body.page-catalog .product-card:hover { transform: translateY(-6px) !important; box-shadow:0 18px 35px #14223818 !important; }
+body.page-home .product-card > img, body.page-catalog .product-card > img { transition: transform .55s ease; }
+body.page-home .product-card:hover > img, body.page-catalog .product-card:hover > img { transform:scale(1.045); }
+body.page-cart .cart-card, body.page-cart .cart-actions { animation: ecomFadeLift .55s ease both .12s; }
+body.page-cart #addToCard tbody tr { animation: ecomFadeLift .38s ease both; }
+body.page-cart #addToCard tbody tr:nth-child(2){animation-delay:.06s}
+body.page-cart #addToCard tbody tr:nth-child(3){animation-delay:.12s}
+body.page-cart #addToCard tbody tr:nth-child(4){animation-delay:.18s}
+body.page-cart #addToCard tbody tr:nth-child(5){animation-delay:.24s}
+body.page-orders .orders-table-card { animation:ecomFadeLift .58s ease both .12s; }
+body.page-orders .orders-table tbody tr { animation:ecomFadeLift .4s ease both; }
+body.page-orders .orders-table tbody tr:nth-child(2){animation-delay:.07s}
+body.page-orders .orders-table tbody tr:nth-child(3){animation-delay:.14s}
+body.page-orders .orders-table tbody tr:nth-child(4){animation-delay:.21s}
+body.page-orders .orders-table tbody tr:nth-child(5){animation-delay:.28s}
+body.order-body .order-done-card { animation:ecomScaleArrive .62s cubic-bezier(.2,.72,.25,1) both .08s; }
+body.order-body .order-done-icon { animation:ecomSoftPop .55s ease both .32s; }
+body.order-body .order-actions > * { animation:ecomFadeLift .45s ease both .4s; }
+@media (prefers-reduced-motion: reduce) {
+    body.auth-body *, body.auth-body *::before, body.auth-body *::after,
+    body.page-home *, body.page-catalog *, body.page-cart *, body.page-orders *, body.order-body * {
+        animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important;
+    }
+}
+
+
+/* ECOM STORE — final auth fit: never crop the lower edge of a form.
+   At normal desktop sizes the page stays within the viewport; on short
+   screens it can scroll instead of hiding the submit/link area. */
+html:has(body.auth-body) {
+    height: auto !important;
+    min-height: 100% !important;
+    max-height: none !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+}
+body.auth-body {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 100vh !important;
+    min-height: 100svh !important;
+    max-height: none !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    padding: 12px clamp(20px, 3.6vw, 58px) 16px !important;
+    gap: 0 !important;
+}
+body.auth-body .auth-top {
+    flex: 0 0 44px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    width: min(1400px, 100%) !important;
+    margin: 0 auto 10px !important;
+}
+body.auth-body .auth-page {
+    flex: 1 0 auto !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: visible !important;
+    padding: 8px 0 14px !important;
+}
+body.auth-body .auth-layout {
+    width: min(1400px, 100%) !important;
+    height: auto !important;
+    max-height: none !important;
+    min-height: 570px !important;
+    margin: 0 auto !important;
+    grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr) !important;
+    gap: clamp(18px, 2.1vw, 30px) !important;
+    align-items: stretch !important;
+}
+body.auth-body .auth-aside {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 570px !important;
+    max-height: none !important;
+    padding: clamp(28px, 3vw, 42px) clamp(26px, 3vw, 42px) 25px !important;
+    justify-content: flex-start !important;
+}
+body.auth-body .auth-aside-content { min-height: 100% !important; }
+body.auth-body .auth-aside h2 {
+    margin: 22px 0 13px !important;
+    font-size: clamp(32px, 3vw, 42px) !important;
+    line-height: 1.12 !important;
+}
+body.auth-body .auth-aside-content > p {
+    max-width: 440px !important;
+    font-size: 13px !important;
+    line-height: 1.75 !important;
+}
+body.auth-body .auth-art {
+    flex: 1 1 auto !important;
+    min-height: 180px !important;
+    max-height: 285px !important;
+    margin: 12px -7px 9px !important;
+}
+body.auth-body .auth-layout .auth-card {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: clamp(28px, 3vw, 42px) clamp(30px, 3.5vw, 48px) !important;
+    align-self: center !important;
+    overflow: visible !important;
+    border-radius: 23px !important;
+}
+body.auth-body .auth-card h1 {
+    margin: 0 0 7px !important;
+    font-size: clamp(32px, 3.1vw, 43px) !important;
+    line-height: 1.08 !important;
+}
+body.auth-body .auth-card .subtitle {
+    margin: 0 0 17px !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+}
+body.auth-body .auth-field { margin-bottom: 9px !important; }
+body.auth-body .auth-field label { margin-bottom: 5px !important; font-size: 12px !important; }
+body.auth-body .auth-field input[type="email"],
+body.auth-body .auth-field input[type="text"],
+body.auth-body .auth-field input[type="password"] {
+    width: 100% !important;
+    height: 45px !important;
+    min-height: 45px !important;
+    padding: 0 13px !important;
+    font-size: 13.5px !important;
+}
+body.auth-body .password-wrapper input { padding-right: 48px !important; }
+body.auth-body .pw-toggle-btn { width: 37px !important; height: 37px !important; right: 4px !important; }
+body.auth-body .upload-row { gap: 10px !important; }
+body.auth-body .upload-row input[type="file"] {
+    height: 43px !important;
+    min-height: 43px !important;
+    padding: 5px 8px !important;
+    font-size: 11px !important;
+}
+body.auth-body .upload-row input[type="file"]::file-selector-button { padding: 7px 10px !important; font-size: 10px !important; }
+body.auth-body #imageView { width: 43px !important; height: 43px !important; }
+body.auth-body .auth-grid { gap: 0 13px !important; }
+body.auth-body .auth-card .btn-store-primary,
+body.auth-body .auth-card .btn-store-google {
+    width: 100% !important;
+    height: 47px !important;
+    min-height: 47px !important;
+    margin-top: 5px !important;
+    font-size: 13px !important;
+}
+body.auth-body .auth-links {
+    margin-top: 11px !important;
+    padding-top: 10px !important;
+    font-size: 11.5px !important;
+    line-height: 1.5 !important;
+}
+/* Registration gets the extra room it needs; nothing is hidden below the card. */
+body.auth-signup .auth-layout { min-height: 610px !important; }
+body.auth-signup .auth-aside { min-height: 610px !important; }
+body.auth-signup .auth-layout .auth-card { padding-top: 24px !important; padding-bottom: 20px !important; }
+body.auth-signup .auth-card h1 { font-size: clamp(31px, 3vw, 39px) !important; }
+body.auth-signup .auth-card .subtitle { margin-bottom: 11px !important; }
+body.auth-signup .auth-field { margin-bottom: 7px !important; }
+body.auth-signup .auth-field input[type="email"],
+body.auth-signup .auth-field input[type="text"],
+body.auth-signup .auth-field input[type="password"] { height: 43px !important; min-height: 43px !important; }
+body.auth-signup .auth-card .auth-links { margin-top: 8px !important; padding-top: 8px !important; }
+body.auth-compact .auth-layout { min-height: 530px !important; }
+body.auth-compact .auth-aside { min-height: 530px !important; }
+@media (max-width: 1000px) and (min-width: 701px) {
+    body.auth-body { padding-left: 20px !important; padding-right: 20px !important; }
+    body.auth-body .auth-layout { min-height: 560px !important; gap: 16px !important; }
+    body.auth-body .auth-aside { min-height: 560px !important; padding: 25px 23px 20px !important; }
+    body.auth-body .auth-layout .auth-card { padding: 25px 25px !important; }
+    body.auth-signup .auth-layout, body.auth-signup .auth-aside { min-height: 600px !important; }
+}
+@media (max-width: 700px) {
+    body.auth-body { padding: 9px 12px 15px !important; }
+    body.auth-body .auth-top { flex-basis: 38px !important; height: 38px !important; min-height: 38px !important; margin-bottom: 8px !important; }
+    body.auth-body .auth-page { display: block !important; padding: 0 0 12px !important; }
+    body.auth-body .auth-layout {
+        width: min(540px, 100%) !important;
+        min-height: 0 !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 12px !important;
+    }
+    body.auth-body .auth-aside {
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        padding: 17px 20px !important;
+        border-radius: 17px !important;
+    }
+    body.auth-body .auth-kicker { font-size: 8px !important; letter-spacing: 1.15px !important; }
+    body.auth-body .auth-aside h2 { margin: 8px 0 0 !important; font-size: 25px !important; }
+    body.auth-body .auth-aside-content > p { display: block !important; margin-top: 6px !important; font-size: 11px !important; line-height: 1.55 !important; }
+    body.auth-body .auth-art { min-height: 125px !important; max-height: 155px !important; margin: 6px 0 0 !important; }
+    body.auth-body .auth-aside-foot { display: flex !important; margin-top: 5px !important; padding-top: 5px !important; font-size: 8px !important; }
+    body.auth-body .auth-shopping-bag { width: 78px !important; height: 87px !important; border-radius: 11px !important; }
+    body.auth-body .auth-shopping-bag svg { width: 32px !important; height: 32px !important; }
+    body.auth-body .auth-shopping-bag b { font-size: 8px !important; }
+    body.auth-body .auth-shopping-bag .bag-handle { width: 34px !important; height: 22px !important; border-width: 4px !important; top: -17px !important; }
+    body.auth-body .auth-layout .auth-card { width: 100% !important; height: auto !important; max-height: none !important; padding: 23px 20px 20px !important; border-radius: 18px !important; overflow: visible !important; }
+    body.auth-body .auth-card h1 { font-size: 30px !important; }
+    body.auth-body .auth-card .subtitle { margin-bottom: 13px !important; font-size: 12px !important; }
+    body.auth-body .auth-field { margin-bottom: 9px !important; }
+    body.auth-body .auth-field label { font-size: 10.5px !important; }
+    body.auth-body .auth-field input[type="email"],
+    body.auth-body .auth-field input[type="text"],
+    body.auth-body .auth-field input[type="password"] { height: 43px !important; min-height: 43px !important; font-size: 12px !important; }
+    body.auth-body .auth-card .btn-store-primary,
+    body.auth-body .auth-card .btn-store-google { height: 45px !important; min-height: 45px !important; font-size: 12px !important; }
+    body.auth-body .auth-links { margin-top: 11px !important; padding-top: 9px !important; font-size: 11px !important; }
+    body.auth-signup .auth-layout, body.auth-signup .auth-aside { min-height: 0 !important; }
+    body.auth-signup .auth-layout .auth-card { padding-top: 22px !important; padding-bottom: 20px !important; }
+}
+@media (max-height: 760px) and (min-width: 701px) {
+    body.auth-body { padding-top: 8px !important; padding-bottom: 8px !important; }
+    body.auth-body .auth-top { flex-basis: 38px !important; height: 38px !important; min-height: 38px !important; margin-bottom: 5px !important; }
+    body.auth-body .auth-layout { min-height: 0 !important; }
+    body.auth-body .auth-aside { min-height: 0 !important; padding-top: 20px !important; padding-bottom: 17px !important; }
+    body.auth-body .auth-art { min-height: 125px !important; max-height: 190px !important; }
+    body.auth-body .auth-layout .auth-card { padding-top: 19px !important; padding-bottom: 18px !important; }
+    body.auth-signup .auth-layout, body.auth-signup .auth-aside { min-height: 0 !important; }
+    body.auth-signup .auth-card .subtitle { margin-bottom: 8px !important; }
+    body.auth-signup .auth-field { margin-bottom: 5px !important; }
+    body.auth-signup .auth-card .auth-links { margin-top: 6px !important; padding-top: 6px !important; }
+}
+
+
+/* ECOM STORE storefront footer — reusable across customer shopping pages. */
+body.page-home, body.page-catalog, body.page-cart, body.page-orders, body.order-body {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+}
+body.page-home .store-footer,
+body.page-catalog .store-footer,
+body.page-cart .store-footer,
+body.page-orders .store-footer,
+body.order-body .store-footer { margin-top: auto; }
+.store-footer {
+    width: min(1200px, calc(100% - 40px));
+    margin: 36px auto 0;
+    color: #738196;
+    font-family: "DM Sans", sans-serif;
+}
+.store-footer-main {
+    display: grid;
+    grid-template-columns: minmax(180px, .8fr) minmax(260px, 1.2fr) minmax(250px, 1fr);
+    align-items: center;
+    gap: 22px;
+    padding: 24px 0 20px;
+    border-top: 1px solid #e1e8f0;
+}
+.store-footer-brand { display: inline-flex; align-items: center; gap: 10px; color: #142238; font: 800 13px Manrope, sans-serif; letter-spacing: .9px; text-decoration: none; }
+.store-footer-mark { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 10px; background: linear-gradient(135deg,#10243a,#1769e0); color: white; font: 800 16px Manrope; }
+.store-footer-main p { max-width: 390px; margin: 0; color: #7c899a; font-size: 11px; line-height: 1.7; }
+.store-footer-links { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 12px 19px; }
+.store-footer-links a { color: #54667d; text-decoration: none; font-size: 11px; font-weight: 700; transition: color .2s ease; }
+.store-footer-links a:hover { color: #1769e0; }
+.store-footer-bottom { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0 19px; border-top: 1px solid #e9eef4; color: #9aa4b2; font-size: 9.5px; }
+@media(max-width:850px) {
+    .store-footer-main { grid-template-columns: 1fr 1fr; gap: 14px 20px; }
+    .store-footer-main p { grid-column: 1 / -1; grid-row: 2; }
+    .store-footer-links { justify-content: flex-end; }
+}
+@media(max-width:560px) {
+    .store-footer { width: calc(100% - 30px); margin-top: 26px; }
+    .store-footer-main { grid-template-columns: 1fr; gap: 12px; padding-top: 19px; }
+    .store-footer-main p { grid-column: auto; grid-row: auto; }
+    .store-footer-links { justify-content: flex-start; gap: 10px 17px; }
+    .store-footer-bottom { align-items: flex-start; flex-direction: column; gap: 5px; }
+}
+
+.auth-footer{width:min(1400px,100%);margin:0 auto;padding:5px 2px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#95a1b0;font-size:9.5px;font-weight:600;letter-spacing:.15px;flex:0 0 auto}
+@media(max-width:700px){.auth-footer{padding-top:2px;font-size:9px}}
+
+/* === FIXED: Smooth page transitions (Edge/Chrome), Dropdown right-edge safety, Slim Footer & Vector PNG Ring Loader === */
+@view-transition {
+  navigation: auto;
+}
+
+.store-navbar,
+.store-navbar .store-nav-inner,
+.store-navbar .store-nav-actions,
+.store-navbar .dropdown {
+  overflow: visible !important;
+}
+
+.store-navbar .dropdown {
+  position: relative !important;
+}
+
+.store-navbar .dropdown-menu,
+.store-navbar .dropdown-menu.dropdown-menu-end,
+.store-navbar .dropdown-menu.viewport-safe-menu {
+  position: absolute !important;
+  top: calc(100% + 10px) !important;
+  right: 0 !important;
+  left: auto !important;
+  inset: calc(100% + 10px) 0 auto auto !important;
+  transform: none !important;
+  margin: 0 !important;
+  min-width: 210px !important;
+  max-width: calc(100vw - 24px) !important;
+  z-index: 2100 !important;
+}
+
+/* Slim, clean single-row footer */
+.store-footer {
+  margin-top: 40px !important;
+  padding: 16px 24px !important;
+  border-top: 1px solid #e4e7ec !important;
+  background: #ffffff !important;
+}
+.store-footer-main {
+  max-width: 1200px !important;
+  margin: 0 auto !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 12px 24px !important;
+  padding: 0 !important;
+  text-align: left !important;
+}
+.store-footer-main p {
+  display: none !important;
+}
+.store-footer-brand {
+  font-size: 13.5px !important;
+  gap: 8px !important;
+}
+.store-footer-mark {
+  width: 24px !important;
+  height: 24px !important;
+  font-size: 12px !important;
+  border-radius: 6px !important;
+}
+.store-footer-links {
+  display: flex !important;
+  align-items: center !important;
+  gap: 18px !important;
+  flex-wrap: wrap !important;
+  margin: 0 !important;
+}
+.store-footer-links a {
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: #475467 !important;
+}
+.store-footer-links a:hover {
+  color: #0f1117 !important;
+}
+.store-footer-bottom {
+  max-width: 1200px !important;
+  margin: 10px auto 0 !important;
+  padding: 10px 0 0 !important;
+  border-top: 1px solid #f2f4f7 !important;
+  font-size: 12px !important;
+  color: #667085 !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+}
+@media (max-width: 640px) {
+  .store-footer-main,
+  .store-footer-bottom {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+}
+
+/* Vector PNG Loader with Outer Ring Spinner (GPU-only 60fps) */
+@keyframes ecomRingSpin {
+  to { transform: rotate(360deg); }
+}
+@keyframes ecomIconPulse {
+  0%, 100% { transform: scale(0.94); opacity: 0.88; }
+  50%      { transform: scale(1.04); opacity: 1; }
+}
+#ecomVectorLoader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(255, 255, 255, 0.96);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  transition: opacity 0.28s ease;
+  pointer-events: auto;
+}
+#ecomVectorLoader.is-done {
+  opacity: 0;
+  pointer-events: none;
+}
+.ecom-loader-stage {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  display: grid;
+  place-items: center;
+}
+.ecom-loader-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2.5px solid #e4e7ec;
+  border-top-color: #2563eb;
+  animation: ecomRingSpin 0.85s linear infinite;
+}
+.ecom-loader-img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  border-radius: 10px;
+  animation: ecomIconPulse 1.4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ecom-loader-ring, .ecom-loader-img { animation: none !important; }
+}
+
+/* === 60fps GPU-Only Micro-Animations (Assignment Polish) === */
+@keyframes ecomCardRise {
+  from { opacity: 0; transform: translate3d(0, 14px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes ecomBadgePop {
+  0%   { transform: scale(1); }
+  45%  { transform: scale(1.22); }
+  100% { transform: scale(1); }
+}
+@keyframes ecomSoftDrop {
+  from { opacity: 0; transform: translate3d(0, -6px, 0) scale(0.98); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+.product-card,
+.store-product-card,
+.card,
+.order-card,
+.cart-item {
+  animation: ecomCardRise 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease !important;
+}
+.product-card:nth-child(2), .store-product-card:nth-child(2) { animation-delay: 0.04s; }
+.product-card:nth-child(3), .store-product-card:nth-child(3) { animation-delay: 0.08s; }
+.product-card:nth-child(4), .store-product-card:nth-child(4) { animation-delay: 0.12s; }
+.product-card:nth-child(5), .store-product-card:nth-child(5) { animation-delay: 0.16s; }
+.product-card:nth-child(6), .store-product-card:nth-child(6) { animation-delay: 0.20s; }
+
+.product-card:hover,
+.store-product-card:hover,
+.order-card:hover {
+  transform: translate3d(0, -3px, 0) !important;
+}
+
+.btn:active,
+button:not(.pw-toggle-btn):not(.ecom-auth-close):active {
+  transform: scale(0.97);
+}
+
+.store-navbar .dropdown-menu.show {
+  animation: ecomSoftDrop 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cart-badge-pop,
+#cartCount.pop,
+.badge.pop {
+  animation: ecomBadgePop 0.28s ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-card, .store-product-card, .card, .order-card, .cart-item,
+  .store-navbar .dropdown-menu.show {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* === Rock-Solid Fixed Full-Width User Header (Never Scrolls) === */
+.store-navbar {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  border-left: 0 !important;
+  border-right: 0 !important;
+  border-top: 0 !important;
+  border-bottom: 1px solid #e6ebf2 !important;
+  padding: 12px max(20px, calc((100% - 1200px) / 2)) !important;
+  z-index: 1050 !important;
+  box-shadow: 0 4px 18px rgba(16, 36, 58, 0.06) !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+body:has(.store-navbar) {
+  padding-top: 84px !important;
+}
+@media (max-width: 520px) {
+  .store-navbar {
+    padding: 10px 14px !important;
+    width: 100% !important;
+    margin-top: 0 !important;
+  }
+  body:has(.store-navbar) {
+    padding-top: 72px !important;
+  }
+}
+
+/* === Full-Width Sticky Bottom Footer (Aligned with Fixed Header) === */
+body:has(.store-footer) {
+  min-height: 100vh !important;
+  min-height: 100svh !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+.store-footer {
+  width: 100% !important;
+  max-width: none !important;
+  margin: auto 0 0 !important;
+  padding: 0 max(20px, calc((100% - 1200px) / 2)) !important;
+  background: #ffffff !important;
+  border-top: 1px solid #e6ebf2 !important;
+  border-left: 0 !important;
+  border-right: 0 !important;
+  border-bottom: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.store-footer-main {
+  border-top: 0 !important;
+}
+@media (max-width: 520px) {
+  .store-footer {
+    padding: 0 16px !important;
+  }
+}
+
+/* === Simple Minimal Footer (Single Clean Row) === */
+.store-footer {
+  width: 100% !important;
+  max-width: none !important;
+  margin: auto 0 0 !important;
+  padding: 14px max(24px, calc((100% - 1200px) / 2)) !important;
+  background: #f8fafc !important;
+  border-top: 1px solid #e2e8f0 !important;
+  color: #64748b !important;
+  font-size: 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  flex-wrap: wrap !important;
+}
+.store-footer-main {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 20px !important;
+  flex: 1 1 auto !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+.store-footer-main > p {
+  display: none !important;
+}
+.store-footer-links {
+  display: flex !important;
+  align-items: center !important;
+  gap: 16px !important;
+  flex-wrap: wrap !important;
+}
+.store-footer-links a {
+  color: #475569 !important;
+  font-weight: 600 !important;
+  font-size: 12px !important;
+  text-decoration: none !important;
+  transition: color 0.18s ease !important;
+}
+.store-footer-links a:hover {
+  color: #1769e0 !important;
+}
+.store-footer-bottom {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  font-size: 11px !important;
+  color: #94a3b8 !important;
+}
+.store-footer-bottom span:last-child {
+  display: none !important;
+}
+@media (max-width: 720px) {
+  .store-footer {
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    padding: 14px 16px !important;
+    gap: 8px !important;
+  }
+  .store-footer-main {
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+}
+
+/* === Taller Balanced Login / Register Form & Animated Side Panel === */
+.auth-layout {
+  align-items: stretch !important;
+}
+.auth-aside {
+  min-height: 670px !important;
+  padding: 48px 40px 34px !important;
+}
+.auth-layout .auth-card {
+  min-height: 670px !important;
+  padding: 48px 42px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+}
+@media (max-width: 700px) {
+  .auth-aside {
+    min-height: 290px !important;
+    padding: 26px 22px 20px !important;
+  }
+  .auth-layout .auth-card {
+    min-height: auto !important;
+    padding: 32px 22px 26px !important;
+  }
+}
+
+/* === Calibrated Laptop-Fit Auth Layout (Never Cut Off, Never Squished) === */
+body.auth-body,
+body.auth-signup {
+  height: auto !important;
+  min-height: 100vh !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+body.auth-body .auth-page,
+body.auth-signup .auth-page {
+  flex: 1 0 auto !important;
+  padding: 14px 20px 18px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+body.auth-body .auth-layout,
+body.auth-signup .auth-layout {
+  width: min(1020px, 100%) !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  gap: 38px !important;
+  align-items: stretch !important;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr) !important;
+}
+body.auth-body .auth-aside,
+body.auth-signup .auth-aside {
+  height: auto !important;
+  min-height: 500px !important;
+  max-height: none !important;
+  padding: 28px 28px 22px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  box-shadow: 0 12px 28px rgba(16, 36, 58, 0.14) !important;
+}
+body.auth-body .auth-aside-content,
+body.auth-signup .auth-aside-content {
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+}
+body.auth-body .auth-aside h2,
+body.auth-signup .auth-aside h2 {
+  font-size: clamp(24px, 2.5vw, 31px) !important;
+  margin: 14px 0 8px !important;
+  line-height: 1.16 !important;
+}
+body.auth-body .auth-aside-content > p,
+body.auth-signup .auth-aside-content > p {
+  font-size: 12.5px !important;
+  line-height: 1.55 !important;
+  margin-bottom: 8px !important;
+}
+body.auth-body .auth-art,
+body.auth-signup .auth-art {
+  min-height: 165px !important;
+  max-height: 195px !important;
+  margin: 8px 0 !important;
+}
+body.auth-body .auth-layout .auth-card,
+body.auth-signup .auth-layout .auth-card {
+  height: auto !important;
+  min-height: 500px !important;
+  max-height: none !important;
+  padding: 30px 34px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  box-shadow: 0 12px 28px rgba(16, 36, 58, 0.08) !important;
+}
+body.auth-body .auth-card h1,
+body.auth-signup .auth-card h1 {
+  font-size: 24px !important;
+  margin-bottom: 4px !important;
+}
+body.auth-body .auth-card .subtitle,
+body.auth-signup .auth-card .subtitle {
+  font-size: 13px !important;
+  margin-bottom: 16px !important;
+}
+body.auth-body .auth-field,
+body.auth-signup .auth-field {
+  margin-bottom: 11px !important;
+}
+body.auth-body .auth-field label,
+body.auth-signup .auth-field label {
+  font-size: 12px !important;
+  margin-bottom: 4px !important;
+}
+body.auth-body .auth-field input,
+body.auth-body .auth-field input[type="password"],
+body.auth-body .auth-field input[type="text"],
+body.auth-body .auth-field input[type="email"],
+body.auth-signup .auth-field input,
+body.auth-signup .auth-field input[type="password"] {
+  height: 41px !important;
+  min-height: 41px !important;
+  font-size: 13.5px !important;
+  padding: 0 13px !important;
+}
+body.auth-body .auth-card .btn-store-primary,
+body.auth-body .auth-card .btn-store-google,
+body.auth-signup .auth-card .btn-store-primary {
+  height: 41px !important;
+  min-height: 41px !important;
+  font-size: 13.5px !important;
+  margin-top: 6px !important;
+}
+body.auth-body .auth-card .auth-links,
+body.auth-signup .auth-card .auth-links {
+  margin-top: 12px !important;
+  padding-top: 10px !important;
+}
+@media (max-width: 720px) {
+  body.auth-body .auth-layout,
+  body.auth-signup .auth-layout {
+    grid-template-columns: 1fr !important;
+  }
+  body.auth-body .auth-aside,
+  body.auth-signup .auth-aside {
+    min-height: 220px !important;
+    padding: 20px 18px !important;
+  }
+  body.auth-body .auth-layout .auth-card,
+  body.auth-signup .auth-layout .auth-card {
+    min-height: auto !important;
+    padding: 24px 18px !important;
+  }
+}
+
+/* === Lightweight Zero-Lag Rendering (No Blur, No Heavy will-change Memory Waste) === */
+html { scroll-behavior: auto !important; }
+.store-navbar {
+  background: #ffffff !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: 0 2px 10px rgba(16, 36, 58, 0.06) !important;
+}
+.product-card, .store-product-card, #products > * {
+  will-change: auto !important;
+  box-shadow: 0 4px 14px rgba(16, 36, 58, 0.06) !important;
+}
+.auth-shopping-bag, .auth-float-card {
+  will-change: auto !important;
+}
+
+/* === Clean Hidden Scrollbar on Auth Pages (Nothing Cut Off) === */
+html:has(body.auth-body),
+body.auth-body,
+body.auth-signup {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+html:has(body.auth-body)::-webkit-scrollbar,
+body.auth-body::-webkit-scrollbar,
+body.auth-signup::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* === Final Storefront Polish (Logo, Clean Heading, Full Search Bar, Sharp Product Images) === */
+.store-footer-logo {
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 7px !important;
+  object-fit: cover !important;
+  display: block !important;
+  flex-shrink: 0 !important;
+}
+#selectedCategoryTitle,
+.products-section h2,
+.products-section .section-header h2 {
+  font-family: 'Manrope', 'DM Sans', sans-serif !important;
+  font-weight: 800 !important;
+  font-size: clamp(22px, 2.2vw, 28px) !important;
+  letter-spacing: -0.6px !important;
+  color: #0f172a !important;
+}
+.ecom-toolbar {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  flex-wrap: nowrap !important;
+  width: 100% !important;
+}
+.ecom-search-wrap {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  width: auto !important;
+}
+.ecom-search-wrap input {
+  width: 100% !important;
+}
+#ecomPriceSort {
+  flex: 0 0 auto !important;
+  min-width: 165px !important;
+}
+@media (max-width: 600px) {
+  .ecom-toolbar { flex-wrap: wrap !important; }
+  .ecom-search-wrap { flex: 1 1 100% !important; }
+  #ecomPriceSort { width: 100% !important; }
+}
+.product-card img,
+.store-product-card img {
+  object-fit: contain !important;
+  background: #f8fafc !important;
+  padding: 10px !important;
+}
+
+/* === Unified Seamless Merged Split-Card for User Login / Register / Reset === */
+body.auth-body .auth-page,
+body.auth-signup .auth-page {
+  flex: 1 0 auto !important;
+  padding: 12px 18px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+body.auth-body .auth-layout,
+body.auth-signup .auth-layout {
+  width: min(1020px, 100%) !important;
+  gap: 0 !important;
+  border-radius: 22px !important;
+  overflow: hidden !important;
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 18px 42px rgba(16, 36, 58, 0.12) !important;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr) !important;
+  align-items: stretch !important;
+  min-height: 0 !important;
+  height: auto !important;
+}
+body.auth-body .auth-aside,
+body.auth-signup .auth-aside {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  min-height: 465px !important;
+  height: auto !important;
+  padding: 26px 32px 22px !important;
+  background: linear-gradient(155deg, #0b162c 0%, #112a52 60%, #1769e0 130%) !important;
+}
+body.auth-body .auth-aside h2,
+body.auth-signup .auth-aside h2 {
+  font-size: clamp(24px, 2.3vw, 30px) !important;
+  margin: 12px 0 8px !important;
+}
+body.auth-body .auth-aside-content > p,
+body.auth-signup .auth-aside-content > p {
+  font-size: 12.5px !important;
+  line-height: 1.5 !important;
+}
+body.auth-body .auth-art,
+body.auth-signup .auth-art {
+  min-height: 160px !important;
+  max-height: 185px !important;
+  margin: 10px 0 6px !important;
+}
+body.auth-body .auth-layout .auth-card,
+body.auth-signup .auth-layout .auth-card {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  background: #ffffff !important;
+  min-height: 465px !important;
+  height: auto !important;
+  padding: 28px 40px !important;
+  justify-content: center !important;
+}
+body.auth-body .auth-card::before,
+body.auth-signup .auth-card::before {
+  display: none !important;
+}
+body.auth-body .auth-card h1,
+body.auth-signup .auth-card h1 {
+  font-size: 25px !important;
+  margin-bottom: 4px !important;
+}
+body.auth-body .auth-card .subtitle,
+body.auth-signup .auth-card .subtitle {
+  font-size: 13px !important;
+  margin-bottom: 14px !important;
+}
+body.auth-body .auth-field {
+  margin-bottom: 11px !important;
+}
+body.auth-signup .auth-field {
+  margin-bottom: 8px !important;
+}
+body.auth-body .auth-field input,
+body.auth-body .auth-field input[type="password"],
+body.auth-body .auth-field input[type="email"],
+body.auth-body .auth-field input[type="text"] {
+  height: 40px !important;
+  min-height: 40px !important;
+}
+body.auth-signup .auth-field input,
+body.auth-signup .auth-field input[type="password"] {
+  height: 37px !important;
+  min-height: 37px !important;
+}
+body.auth-body .auth-card .btn-store-primary,
+body.auth-body .auth-card .btn-store-google {
+  height: 40px !important;
+  min-height: 40px !important;
+  margin-top: 6px !important;
+}
+body.auth-body .auth-card .auth-links {
+  margin-top: 12px !important;
+  padding-top: 10px !important;
+}
+@media (max-width: 720px) {
+  body.auth-body .auth-layout,
+  body.auth-signup .auth-layout {
+    grid-template-columns: 1fr !important;
+    border-radius: 18px !important;
+  }
+  body.auth-body .auth-aside,
+  body.auth-signup .auth-aside {
+    min-height: 220px !important;
+    padding: 20px 18px !important;
+  }
+  body.auth-body .auth-layout .auth-card,
+  body.auth-signup .auth-layout .auth-card {
+    min-height: auto !important;
+    padding: 22px 18px !important;
+  }
+}
+
+/* === Smooth Form Card Entrance & Staggered Field Animations (60fps GPU-Only) === */
+@keyframes ecomAuthCardRise {
+  from { opacity: 0; transform: translate3d(0, 16px, 0) scale(0.985); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes ecomAuthFieldSlide {
+  from { opacity: 0; transform: translate3d(0, 10px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+body.auth-body .auth-layout,
+body.auth-signup .auth-layout {
+  animation: ecomAuthCardRise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+body.auth-body .auth-card > *,
+body.auth-signup .auth-card > * {
+  animation: ecomAuthFieldSlide 0.42s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+body.auth-body .auth-card > *:nth-child(2), body.auth-signup .auth-card > *:nth-child(2) { animation-delay: 0.04s !important; }
+body.auth-body .auth-card > *:nth-child(3), body.auth-signup .auth-card > *:nth-child(3) { animation-delay: 0.08s !important; }
+body.auth-body .auth-card > *:nth-child(4), body.auth-signup .auth-card > *:nth-child(4) { animation-delay: 0.12s !important; }
+body.auth-body .auth-card > *:nth-child(5), body.auth-signup .auth-card > *:nth-child(5) { animation-delay: 0.16s !important; }
+body.auth-body .auth-card > *:nth-child(6), body.auth-signup .auth-card > *:nth-child(6) { animation-delay: 0.20s !important; }
+body.auth-body .auth-card > *:nth-child(7), body.auth-signup .auth-card > *:nth-child(7) { animation-delay: 0.24s !important; }
+body.auth-body .auth-card .btn-store-primary:hover,
+body.auth-body .auth-card .btn-store-google:hover {
+  transform: translate3d(0, -2px, 0) !important;
+}
+
+
+/* Keep password eye toggle strictly centered on idle, hover, focus & click */
+body.auth-body .password-wrapper {
+    position: relative !important;
+    display: block !important;
+}
+body.auth-body .auth-card .pw-toggle-btn,
+body.auth-body .auth-card .pw-toggle-btn:hover,
+body.auth-body .auth-card .pw-toggle-btn:focus,
+body.auth-body .auth-card .pw-toggle-btn:active {
+    position: absolute !important;
+    top: 50% !important;
+    right: 6px !important;
+    margin: 0 !important;
+    transform: translateY(-50%) !important;
+    box-shadow: none !important;
+}
+body.auth-body .auth-card .pw-toggle-btn:active {
+    transform: translateY(-50%) scale(0.94) !important;
+}

@@ -1,9 +1,9 @@
-import { showPopup } from "./theme.js";
+import { showPopup, showConfirmPopup, getFriendlyError } from "./theme.js";
 import { firebaseConfig } from './config/firebase_config.js'
 import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js";
 import { getFirestore, serverTimestamp, collection, orderBy, where, getDocs, query, doc, setDoc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js";
 
-const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig)
+const app = (getApps().find(a => a.name === "admin-app") || initializeApp(firebaseConfig, "admin-app"))
 const db = getFirestore(app)
 let category = document.getElementById("category")
 
@@ -53,12 +53,14 @@ function editProduct(index) {
     ppicture.value = "";
 
     const modalElement = document.getElementById("productModal");
-    const modal = bootstrap.Modal.getOrCreateInstance(modalElement);
+    const modal = (typeof bootstrap.Modal.getOrCreateInstance === 'function') ? bootstrap.Modal.getOrCreateInstance(modalElement) : (bootstrap.Modal.getInstance(modalElement) || new bootstrap.Modal(modalElement));
     modal.show();
 }
 window.editProduct = editProduct;
 
 async function deleteProduct(productId) {
+    const ok = await showConfirmPopup("Are you sure you want to delete this product? This action cannot be undone.", "Delete Product");
+    if (!ok) return;
     try {
         await deleteDoc(doc(db, "Products", productId));
         showPopup("Product deleted successfully", "success");
@@ -93,6 +95,7 @@ async function addNewProduct() {
         let pimageurl = editingProductImageUrl;
         if (ppicture.files.length > 0) {
             pimageurl = await imageUpload(ppicture.files[0]);
+            if (!pimageurl && !editingProductId) return;
         }
 
         if (editingProductId) {
@@ -129,7 +132,8 @@ async function addNewProduct() {
         ppicture.value = "";
 
         let modalElement = document.getElementById("productModal")
-        let modal = bootstrap.Modal.getOrCreateInstance(modalElement)
+        if (document.activeElement) document.activeElement.blur();
+        let modal = (typeof bootstrap.Modal.getOrCreateInstance === 'function' ? bootstrap.Modal.getOrCreateInstance(modalElement) : (bootstrap.Modal.getInstance(modalElement) || new bootstrap.Modal(modalElement)));
         modal.hide()
 
         getAllProduct()
@@ -196,10 +200,13 @@ async function imageUpload(image) {
             body: formData
         })
         const data = await response.json()
+        if (!data.secure_url) throw new Error(data.error?.message || "Image upload failed");
         return data.secure_url
     }
     catch (e) {
-        console.error(e)
+        console.error("Image upload error:", e);
+        showPopup(getFriendlyError(e, "Image upload failed. Please try again."), "error");
+        return "";
     }
 }
 

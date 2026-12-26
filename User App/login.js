@@ -1,18 +1,19 @@
-import { showPopup } from "./toast.js";
+import { showPopup, getFriendlyError } from "./toast.js";
 import { firebaseConfig } from './firebase_config.js';
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js";
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js";
 import {
     getAuth,
     signInWithEmailAndPassword,
     GoogleAuthProvider,
     signInWithPopup,
     sendEmailVerification,
-    signOut
+    signOut,
+    onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js";
 import { getFirestore, collection, query, where, getDocs, doc, getDoc, setDoc }
     from "https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js";
 
-const app = initializeApp(firebaseConfig);
+const app = (getApps().find(a => a.name === "user-app") || initializeApp(firebaseConfig, "user-app"));
 const auth = getAuth(app);
 const db = getFirestore(app);
 const dbRef = collection(db, "users");
@@ -51,7 +52,7 @@ google.addEventListener("click", async function () {
         location.replace("home.html");
     } catch (e) {
         console.log(e);
-        showPopup(e.message || "Google sign-in failed", "error");
+        showPopup(getFriendlyError(e, "Google sign-in failed. Please try again."), "error");
     }
 });
 
@@ -77,14 +78,22 @@ signin.addEventListener("click", async function () {
         })
         .catch((e) => {
             console.log(e);
-            showPopup(e.message || "Login failed", "error");
+            showPopup(getFriendlyError(e, "Invalid email or password. Please try again."), "error");
         });
 });
 
 function checkLoginStatus() {
-    var userLoginStatus = localStorage.getItem("userLogin");
-    if (userLoginStatus == "true") {
-        window.location.replace("home.html");
-    }
+    onAuthStateChanged(auth, (user) => {
+        if (user && user.email !== "admin@ecomstore.com") {
+            localStorage.setItem("userLogin", "true");
+            localStorage.setItem("userId", user.uid);
+            window.location.replace("home.html");
+        } else {
+            localStorage.removeItem("userLogin");
+            localStorage.removeItem("userId");
+            localStorage.removeItem("customerName");
+            localStorage.removeItem("customerEmail");
+        }
+    });
 }
 checkLoginStatus();

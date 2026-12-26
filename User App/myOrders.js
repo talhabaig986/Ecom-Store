@@ -3,7 +3,7 @@ import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/13.0.
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js";
 import { getFirestore, collection, getDocs } from 'https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js';
 
-const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+const app = (getApps().find(a => a.name === "user-app") || initializeApp(firebaseConfig, "user-app"));
 const auth = getAuth(app);
 const db = getFirestore(app);
 const tbody = document.getElementById("myOrdersBody");
@@ -17,6 +17,20 @@ function getOrderTimeMs(ts) {
 
 function formatOrderNumber(index) {
     return String(index + 1).padStart(4, "0");
+}
+
+function buildProgressBar(status) {
+    const s = String(status || "pending").toLowerCase();
+    const step = s.includes("deliver") || s.includes("complete") ? 3 : (s.includes("process") || s.includes("ship") ? 2 : 1);
+    const cls = (n) => step > n ? "is-done" : (step === n ? "is-active" : "");
+    const line = (n) => step > n ? "is-done" : "";
+    return `<div class="order-progress" aria-label="Order progress">
+        <span class="order-step ${cls(1)}"><span class="order-step-dot"></span>Pending</span>
+        <span class="order-step-line ${line(1)}"></span>
+        <span class="order-step ${cls(2)}"><span class="order-step-dot"></span>Processing</span>
+        <span class="order-step-line ${line(2)}"></span>
+        <span class="order-step ${cls(3)}"><span class="order-step-dot"></span>Delivered</span>
+    </div>`;
 }
 
 async function loadMyOrders(uid) {
@@ -61,13 +75,13 @@ async function loadMyOrders(uid) {
                 <td style="font-weight:600;">#${item.displayNo}</td>
                 <td class="items-col">${itemsText}</td>
                 <td style="font-weight:600;">Rs ${total}</td>
-                <td><span class="status-pill status-${st}">${order.orderStatus || "pending"}</span></td>
+                <td><span class="status-pill status-${st}">${order.orderStatus || "pending"}</span>${buildProgressBar(st)}</td>
             </tr>
         `;
     }
 }
 
 onAuthStateChanged(auth, (user) => {
-    const uid = user?.uid || localStorage.getItem("userId");
+    const uid = (user && user.email !== "admin@ecomstore.com") ? user.uid : null;
     loadMyOrders(uid);
 });

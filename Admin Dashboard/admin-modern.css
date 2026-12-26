@@ -1,0 +1,1183 @@
+/* ECOM Store Admin - blue / navy theme; preserves original dashboard layout and controls. */
+:root{--primary:#1769e0;--primary-hover:#1454b8;--ink:#142238;--ink-soft:#30445c;--muted:#6b7b8f;--muted-2:#94a1b2;--canvas:#f5f8fc;--surface:#fff;--surface-2:#f8fbff;--line:#e3eaf2;--glass:rgba(255,255,255,.93);--primary-grad:linear-gradient(135deg,#1769e0,#0ea5e9);--tint:#eaf3ff;--tint-strong:#dcecff;--primary-line:#1769e044}
+body{background-color:var(--canvas)!important;background-image:radial-gradient(820px 420px at 96% -8%,rgba(23,105,224,.08),transparent 62%),radial-gradient(620px 400px at -8% 18%,rgba(15,155,142,.06),transparent 60%)!important}
+.header{background:rgba(255,255,255,.96)!important;border-bottom:1px solid #e4eaf1!important;box-shadow:0 6px 24px #14223808!important}
+.brand-tile{background:linear-gradient(135deg,#10243a,#1769e0)!important;box-shadow:0 10px 20px #1769e02b!important}
+.sidebar{background:#fff!important;border-right:1px solid #e5ebf2!important;box-shadow:8px 0 26px #14223805!important}
+.sidebar a.active{background:#eaf3ff!important;color:#1454b8!important}.sidebar a.active svg{color:#1769e0!important}
+.sidebar a:hover{background:#f1f7fd!important;color:#1454b8!important}
+.card,.table-container,.settings-card,.settings-intro,.modal-content{border:1px solid #e5ebf2!important;border-radius:15px!important;box-shadow:0 12px 34px #1422380a!important}
+.card-icon,.settings-icon,.settings-intro-icon{background:#eaf3ff!important;color:#1769e0!important}
+.btn-primary,.excel-btn,#btn,.settings-intro button{background:linear-gradient(135deg,#1769e0,#0ea5e9)!important;border-color:#1769e0!important;color:white!important;box-shadow:0 10px 22px #1769e02b!important}
+.btn-primary:hover,.excel-btn:hover,#btn:hover,.settings-intro button:hover{filter:brightness(1.05)!important}
+input,select,textarea{border-color:#dce4ed!important;border-radius:10px!important}
+input:focus,select:focus,textarea:focus{border-color:#1769e0!important;box-shadow:0 0 0 4px #1769e018!important;outline:0!important}
+table thead th,th{background:#edf4fb!important;color:#42566d!important}
+.admin-login{background-color:#f5f8fc!important;background-image:radial-gradient(680px 440px at 88% 4%,rgba(23,105,224,.13),transparent 62%),radial-gradient(560px 400px at 6% 96%,rgba(15,155,142,.08),transparent 60%),linear-gradient(rgba(16,19,34,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(16,19,34,.025) 1px,transparent 1px)!important}
+.login-card{border:1px solid #e3eaf2!important;border-radius:22px!important;box-shadow:0 30px 75px #10243a1c!important;overflow:hidden!important}
+.login-visual{background:radial-gradient(circle at 25% 15%,#1769e0 0,transparent 44%),linear-gradient(145deg,#10243a,#164b70)!important}
+.login-fields h1{font-family:Manrope,'DM Sans',sans-serif!important;font-weight:800!important;letter-spacing:-1.1px!important}
+.login-fields input:focus{border-color:#1769e0!important;box-shadow:0 0 0 4px #1769e018!important}
+#btn{border-radius:10px!important}
+.demo-credentials{margin-top:19px;padding:14px 15px;border:1px solid #dbe8f6;border-radius:12px;background:#f3f8fe;color:#506176;font-size:12px;line-height:1.8}
+.demo-credentials strong{display:block;color:#183b5d;font-size:11px;letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px}
+.demo-credentials code{font-family:ui-monospace,monospace;color:#1454b8;background:#e4effb;border-radius:5px;padding:2px 5px}
+.login-back{display:inline-flex;margin-top:15px;color:#1769e0;text-decoration:none;font-size:12px;font-weight:700}.login-back:hover{color:#1454b8}
+@media(max-width:650px){.login-card{grid-template-columns:1fr!important}.login-visual{min-height:165px!important}.login-visual img{width:78px!important;height:78px!important}.login-fields{padding:28px!important}}
+
+.login-fields{min-width:0!important}.login-fields .login-lead{margin:0 0 15px;color:#718096;font-size:13px;line-height:1.55}
+.demo-credentials-top{margin:0 0 17px!important;padding:16px 17px!important;background:linear-gradient(135deg,#edf6ff,#f7fbff)!important;border:1px solid #cfe2f7!important;border-left:4px solid #1769e0!important;border-radius:13px!important;color:#29425d!important;font-size:14px!important;line-height:1.7!important}
+.demo-credentials-heading{display:flex;align-items:center;gap:11px;margin-bottom:10px}.demo-credentials-heading strong{display:block;font-size:14px!important;letter-spacing:0!important;text-transform:none!important;color:#153b61!important}.demo-credentials-heading small{display:block;margin-top:1px;color:#71849a;font-size:11px}.demo-lock{width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:#1769e0;color:#fff;font-size:15px;font-weight:800}
+.demo-credential-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid #dbe9f6;font-size:12px}.demo-credential-row>span{color:#667b91;font-weight:700}.demo-credential-row code{font-family:ui-monospace,Consolas,monospace;font-size:14px;font-weight:800;color:#123e6d;background:#e1effd;border-radius:6px;padding:3px 8px;user-select:text}
+.admin-password-wrap,.admin-input-wrap{position:relative;display:block;width:100%;margin-top:8px}.admin-password-wrap input,.admin-input-wrap input{width:100%;margin-top:0!important}.admin-password-wrap input{padding-right:50px!important}.admin-eye{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:8px;background:transparent;color:#6c7b8d;cursor:pointer}.admin-eye:hover{background:#eaf3ff;color:#1769e0}
+.admin-illustration{position:relative;z-index:2;width:170px!important;height:170px!important;object-fit:contain;filter:drop-shadow(0 18px 30px #061c3338);animation:adminFloat 5s ease-in-out infinite}@keyframes adminFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}.avatar>img{object-fit:cover;background:#eaf4ff}
+.avatar-dropdown{position:fixed!important;z-index:3000!important;max-width:calc(100vw - 24px)}
+@media(max-width:650px){.demo-credential-row code{font-size:12px}.demo-credentials-top{padding:13px!important}.admin-illustration{width:110px!important;height:110px!important}}
+
+/* Admin login — full viewport with staggered entrance animations. */
+html:has(body.admin-login), body.admin-login {
+    width: 100%; height: 100vh; height: 100svh;
+    min-height: 0 !important; max-height: 100svh; overflow: hidden !important;
+}
+body.admin-login { padding: 12px !important; }
+body.admin-login .login-shell {
+    width: 100%; height: 100%; min-height: 0 !important;
+    padding: 0 !important; overflow: hidden;
+}
+body.admin-login .login-card {
+    width: min(900px, 100%);
+    max-height: 100%; min-height: 0;
+    grid-template-columns: .85fr 1.15fr;
+    border-radius: 22px;
+    animation: adminLoginEnter .72s cubic-bezier(.16,.8,.25,1) both;
+}
+body.admin-login .login-visual { min-height: 0; height: 100%; }
+body.admin-login .login-fields {
+    min-height: 0; padding: clamp(19px, 3vh, 34px) clamp(22px, 3vw, 38px);
+    overflow: hidden;
+}
+body.admin-login .login-fields h1 { font-size: clamp(26px, 3vw, 34px); margin-bottom: 5px; animation: adminItemIn .5s ease both .12s; }
+body.admin-login .login-fields .login-lead { margin-bottom: 11px; font-size: 12px; animation: adminItemIn .5s ease both .19s; }
+body.admin-login .demo-credentials-top { margin-bottom: 10px !important; padding: 10px 13px !important; animation: adminItemIn .5s ease both .26s; }
+body.admin-login .demo-credentials-heading { margin-bottom: 5px; }
+body.admin-login .demo-credentials-heading strong { font-size: 12px !important; }
+body.admin-login .demo-credentials-heading small { font-size: 9px; }
+body.admin-login .demo-lock { width: 24px; height: 24px; }
+body.admin-login .demo-credential-row { padding: 3px 0; font-size: 10px; }
+body.admin-login .demo-credential-row code { font-size: 12px; }
+body.admin-login .login-fields > label { margin-bottom: 8px; gap: 5px; font-size: 11px; animation: adminItemIn .5s ease both; }
+body.admin-login .login-fields > label:nth-of-type(1) { animation-delay: .33s; }
+body.admin-login .login-fields > label:nth-of-type(2) { animation-delay: .40s; }
+body.admin-login .login-fields input { height: 39px; font-size: 12px; }
+body.admin-login .admin-password-wrap, body.admin-login .admin-input-wrap { margin-top: 0; }
+body.admin-login #btn { height: 41px; margin-top: 3px; font-size: 12px; animation: adminItemIn .5s ease both .47s; }
+body.admin-login #msg { min-height: 14px; margin: 3px 0 0; font-size: 10px; }
+body.admin-login .login-back { margin-top: 5px; font-size: 11px; animation: adminItemIn .5s ease both .54s; }
+body.admin-login .login-visual::after {
+    content: ""; position: absolute; width: 220px; height: 220px; border-radius: 50%;
+    background: radial-gradient(circle, #51b9ff34, transparent 68%);
+    animation: adminVisualGlow 4.5s ease-in-out infinite alternate;
+}
+body.admin-login .visual-rings { animation: adminRingTurn 24s linear infinite; }
+body.admin-login .admin-illustration { animation: adminPortraitFloat 4.8s ease-in-out infinite; }
+@keyframes adminLoginEnter { from { opacity: 0; transform: translateY(20px) scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes adminItemIn { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: none; } }
+@keyframes adminVisualGlow { from { opacity: .45; transform: scale(.85); } to { opacity: 1; transform: scale(1.18); } }
+@keyframes adminRingTurn { to { rotate: 360deg; } }
+@keyframes adminPortraitFloat { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-9px) rotate(1deg); } }
+@media (max-width: 650px) {
+    body.admin-login { padding: 8px !important; }
+    body.admin-login .login-card {
+        width: min(520px, 100%); height: 100%; max-height: 100%;
+        grid-template-columns: minmax(0, 1fr); grid-template-rows: 72px minmax(0, 1fr);
+        border-radius: 17px;
+    }
+    body.admin-login .login-visual { min-height: 0 !important; height: 72px; padding: 5px; }
+    body.admin-login .admin-illustration { width: 60px !important; height: 60px !important; }
+    body.admin-login .visual-rings { width: 110px; height: 110px; }
+    body.admin-login .login-fields { padding: 12px clamp(14px, 5vw, 24px); }
+    body.admin-login .login-fields h1 { font-size: 24px !important; }
+    body.admin-login .login-fields .login-lead { margin-bottom: 7px; font-size: 10px; }
+    body.admin-login .demo-credentials-top { padding: 8px 10px !important; margin-bottom: 7px !important; }
+    body.admin-login .demo-credentials-heading { margin-bottom: 3px; }
+    body.admin-login .demo-credential-row { padding: 2px 0; }
+    body.admin-login .login-fields > label { margin-bottom: 6px; font-size: 10px; }
+    body.admin-login .login-fields input { height: 35px; }
+    body.admin-login #btn { height: 37px; }
+}
+@media (max-height: 620px) {
+    body.admin-login { padding: 6px !important; }
+    body.admin-login .login-fields { padding-top: 8px; padding-bottom: 8px; }
+    body.admin-login .login-fields h1 { font-size: 23px !important; margin-bottom: 2px; }
+    body.admin-login .login-fields .login-lead { margin-bottom: 5px; }
+    body.admin-login .demo-credentials-top { padding: 6px 9px !important; margin-bottom: 5px !important; }
+    body.admin-login .demo-credential-row { padding: 1px 0; }
+    body.admin-login .login-fields > label { margin-bottom: 4px; }
+    body.admin-login .login-fields input { height: 32px; }
+    body.admin-login #btn { height: 34px; }
+    body.admin-login .login-back { margin-top: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    body.admin-login *, body.admin-login *::before, body.admin-login *::after {
+        animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    }
+}
+
+
+/* Admin login — compact proportions to match the customer authentication screens. */
+body.admin-login .login-card {
+    width: min(780px, 100%);
+    max-width: 780px;
+    height: min(445px, 100%);
+    max-height: 100%;
+    grid-template-columns: .82fr 1.18fr;
+    border-radius: 18px !important;
+}
+body.admin-login .login-visual { min-height: 0; height: 100%; }
+body.admin-login .admin-illustration { width: 135px !important; height: 135px !important; }
+body.admin-login .login-fields {
+    padding: 22px 27px;
+    justify-content: center;
+}
+body.admin-login .login-fields h1 { font-size: 29px !important; }
+body.admin-login .login-fields .login-lead { font-size: 11px; margin-bottom: 9px; }
+body.admin-login .demo-credentials-top { padding: 10px 12px !important; margin-bottom: 9px !important; }
+body.admin-login .demo-credential-row { padding: 3px 0; }
+body.admin-login .login-fields > label { margin-bottom: 7px; }
+body.admin-login .login-fields input { height: 38px; min-height: 38px; }
+body.admin-login #btn { height: 40px; min-height: 40px; margin-top: 2px; }
+body.admin-login .login-back { margin-top: 8px; }
+@media (max-width: 650px) {
+    body.admin-login .login-card {
+        width: min(460px, 100%);
+        height: min(570px, 100%);
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: 68px minmax(0, 1fr);
+    }
+    body.admin-login .login-visual { height: 68px; min-height: 0 !important; }
+    body.admin-login .admin-illustration { width: 56px !important; height: 56px !important; }
+    body.admin-login .login-fields { padding: 12px 18px; }
+}
+
+
+/* Admin login: larger two-column composition, not a small floating card. */
+body.admin-login { padding: 22px clamp(22px,4vw,64px) !important; }
+body.admin-login .login-shell { display:grid; place-items:center; }
+body.admin-login .login-card {
+    width: min(960px, 100%) !important;
+    max-width: 960px !important;
+    height: min(565px, 100%) !important;
+    max-height: 100% !important;
+    grid-template-columns: .9fr 1.1fr !important;
+    border-radius: 22px !important;
+}
+body.admin-login .login-visual { min-height:0 !important; height:100% !important; }
+body.admin-login .admin-illustration { width:175px !important; height:175px !important; }
+body.admin-login .login-fields { padding:28px clamp(28px,3.5vw,46px) !important; justify-content:center; overflow:hidden; }
+body.admin-login .login-fields h1 { font-size:clamp(30px,3.1vw,38px) !important; }
+body.admin-login .login-fields .login-lead { font-size:13px; margin-bottom:15px; }
+body.admin-login .demo-credentials-top { padding:13px 15px !important; margin-bottom:14px !important; }
+body.admin-login .demo-credentials-heading strong { font-size:14px !important; }
+body.admin-login .demo-credentials-heading small { font-size:10px; }
+body.admin-login .demo-credential-row { padding:5px 0; font-size:12px; }
+body.admin-login .demo-credential-row code { font-size:13px; }
+body.admin-login .login-fields > label { margin-bottom:11px; font-size:12px; }
+body.admin-login .login-fields input { height:44px; min-height:44px; font-size:13px; }
+body.admin-login #btn { height:46px; min-height:46px; margin-top:5px; font-size:13px; }
+body.admin-login #msg { min-height:18px; font-size:11px; }
+body.admin-login .login-back { margin-top:9px; font-size:12px; }
+@media(max-width:700px){
+ body.admin-login { padding:8px !important; }
+ body.admin-login .login-card { width:min(520px,100%) !important; height:min(630px,100%) !important; grid-template-columns:1fr !important; grid-template-rows:76px minmax(0,1fr) !important; }
+ body.admin-login .login-visual { height:76px !important; }
+ body.admin-login .admin-illustration { width:62px !important; height:62px !important; }
+ body.admin-login .login-fields { padding:16px 20px !important; }
+ body.admin-login .login-fields h1 { font-size:27px !important; }
+}
+
+
+.admin-footer{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:34px 0 0;padding:17px 2px 2px;border-top:1px solid var(--nova-line);color:#8a94a5;font-size:10px;font-weight:600;letter-spacing:.15px}
+.admin-footer span:last-child{color:#718198}.admin-footer i{font-style:normal;padding:0 4px;color:#1769e0}
+@media(max-width:600px){.admin-footer{align-items:flex-start;flex-direction:column;gap:6px;margin-top:24px}}
+
+.admin-login-footer{width:min(900px,calc(100% - 36px));margin:-16px auto 18px;text-align:center;color:#8a94a5;font-size:10px;font-weight:600;letter-spacing:.2px}.admin-login-footer span{color:#1769e0;padding:0 5px}
+
+/* === 60fps GPU-Only Animations & Mobile Table Overflow Safety === */
+html, body {
+  overflow-x: hidden;
+}
+.table-responsive, .table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@keyframes admFadeRise {
+  from { opacity: 0; transform: translate3d(0, 12px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.stat-card,
+.kpi-card,
+.dashboard-card,
+.card,
+.panel {
+  animation: admFadeRise 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+}
+.stat-card:nth-child(2), .kpi-card:nth-child(2) { animation-delay: 0.05s; }
+.stat-card:nth-child(3), .kpi-card:nth-child(3) { animation-delay: 0.10s; }
+.stat-card:nth-child(4), .kpi-card:nth-child(4) { animation-delay: 0.15s; }
+
+.stat-card:hover,
+.kpi-card:hover {
+  transform: translate3d(0, -2px, 0);
+}
+
+button:not(.admin-eye):active, .btn:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stat-card, .kpi-card, .dashboard-card, .card, .panel {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   FIXED: Unified Table Frame (No Split Header/Row Borders) + Soft Zebra Rows
+          & 100% Complete High-Contrast Dark Mode (html[data-theme="dark"])
+   ========================================================================== */
+
+/* 1. Unified Table Design (Light Mode) */
+.table-responsive,
+.table-wrap,
+.table-container,
+.orders-table-wrap {
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 14px !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  background: #ffffff !important;
+}
+
+table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  border-spacing: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+}
+
+table thead,
+table thead tr {
+  background: #f1f5f9 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+table thead th {
+  border: 0 !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  border-radius: 0 !important;
+  padding: 13px 16px !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.05em !important;
+  text-transform: uppercase !important;
+  color: #475569 !important;
+  background: #f1f5f9 !important;
+  box-shadow: none !important;
+}
+
+table tbody tr {
+  background: #ffffff !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Soft alternating zebra rows instead of harsh gridlines */
+table tbody tr:nth-child(even) {
+  background: #f8fafc !important;
+}
+
+table tbody tr:hover {
+  background: #eef4ff !important;
+}
+
+table tbody td {
+  border: 0 !important;
+  border-bottom: 1px solid #eef2f7 !important;
+  border-radius: 0 !important;
+  padding: 14px 16px !important;
+  color: #1e293b !important;
+  vertical-align: middle !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+table tbody tr:last-child td {
+  border-bottom: 0 !important;
+}
+
+/* Remove any floating pill border overrides on individual cells/rows */
+table th:first-child, table td:first-child,
+table th:last-child,  table td:last-child {
+  border-radius: 0 !important;
+}
+
+/* 2. Complete, Cohesive Dark Mode (html[data-theme="dark"]) */
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+  background: #0b1120 !important;
+  color: #f1f5f9 !important;
+  color-scheme: dark !important;
+}
+
+/* Top header, nav bar & footer */
+html[data-theme="dark"] header,
+html[data-theme="dark"] nav,
+html[data-theme="dark"] .admin-topbar,
+html[data-theme="dark"] .admin-header,
+html[data-theme="dark"] .admin-nav,
+html[data-theme="dark"] .navbar,
+html[data-theme="dark"] .admin-footer,
+html[data-theme="dark"] footer {
+  background: #0f172a !important;
+  border-color: #1e293b !important;
+  color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] nav a,
+html[data-theme="dark"] .admin-nav a {
+  color: #94a3b8 !important;
+}
+html[data-theme="dark"] nav a:hover,
+html[data-theme="dark"] .admin-nav a:hover,
+html[data-theme="dark"] nav a.active,
+html[data-theme="dark"] .admin-nav a.active {
+  color: #f8fafc !important;
+  background: #1e293b !important;
+}
+
+/* Cards, panels, settings blocks & modals */
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .stat-card,
+html[data-theme="dark"] .kpi-card,
+html[data-theme="dark"] .dashboard-card,
+html[data-theme="dark"] .settings-card,
+html[data-theme="dark"] .setting-card,
+html[data-theme="dark"] .section-card,
+html[data-theme="dark"] .modal-content,
+html[data-theme="dark"] .dropdown-menu {
+  background: #111827 !important;
+  border-color: #1f2937 !important;
+  color: #f1f5f9 !important;
+}
+
+/* High-contrast typography */
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] h5,
+html[data-theme="dark"] strong,
+html[data-theme="dark"] label {
+  color: #f8fafc !important;
+}
+
+html[data-theme="dark"] p,
+html[data-theme="dark"] small,
+html[data-theme="dark"] .subtitle,
+html[data-theme="dark"] .muted,
+html[data-theme="dark"] .text-muted {
+  color: #94a3b8 !important;
+}
+
+/* Form controls (FIXED white-on-white select & glaring white inputs!) */
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+  border: 1px solid #334155 !important;
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: #64748b !important;
+}
+
+html[data-theme="dark"] input:focus,
+html[data-theme="dark"] select:focus,
+html[data-theme="dark"] textarea:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22) !important;
+}
+
+html[data-theme="dark"] select option {
+  background: #0f172a !important;
+  color: #f8fafc !important;
+}
+
+html[data-theme="dark"] input[type="checkbox"],
+html[data-theme="dark"] input[type="radio"] {
+  accent-color: #3b82f6 !important;
+}
+
+/* Settings notification rows */
+html[data-theme="dark"] .notification-item,
+html[data-theme="dark"] .notif-row,
+html[data-theme="dark"] .toggle-row,
+html[data-theme="dark"] .setting-item {
+  background: #172033 !important;
+  border-color: #243247 !important;
+  color: #e2e8f0 !important;
+}
+
+/* Unified Table in Dark Mode */
+html[data-theme="dark"] .table-responsive,
+html[data-theme="dark"] .table-wrap,
+html[data-theme="dark"] .table-container,
+html[data-theme="dark"] .orders-table-wrap {
+  border-color: #243247 !important;
+  background: #111827 !important;
+}
+
+html[data-theme="dark"] table thead,
+html[data-theme="dark"] table thead tr,
+html[data-theme="dark"] table thead th {
+  background: #172033 !important;
+  color: #cbd5e1 !important;
+  border-bottom-color: #243247 !important;
+}
+
+html[data-theme="dark"] table tbody tr {
+  background: #111827 !important;
+}
+
+html[data-theme="dark"] table tbody tr:nth-child(even) {
+  background: #151e30 !important;
+}
+
+html[data-theme="dark"] table tbody tr:hover {
+  background: #1c2942 !important;
+}
+
+html[data-theme="dark"] table tbody td {
+  color: #e2e8f0 !important;
+  border-bottom-color: #1f2b40 !important;
+}
+
+/* ==========================================================================
+   ULTIMATE DARK MODE ROOT VARIABLES + JS-GENERATED `tbody > tr > th` FIX
+   Fixes Orders (#orderdata), Products (#products), Category (#cat),
+   Customers (#userTable), Modals, Badges & Settings uniformly!
+   ========================================================================== */
+html[data-theme="dark"] {
+  --bg: #0b1120 !important;
+  --bg-soft: #0f172a !important;
+  --surface: #111827 !important;
+  --surface-2: #172033 !important;
+  --card: #111827 !important;
+  --ink: #f8fafc !important;
+  --ink-soft: #cbd5e1 !important;
+  --muted: #94a3b8 !important;
+  --line: #243247 !important;
+  --line-strong: #334155 !important;
+  --tint: rgba(59, 130, 246, 0.16) !important;
+  --primary-soft: rgba(59, 130, 246, 0.16) !important;
+  --success-soft: rgba(16, 185, 129, 0.16) !important;
+  --warning-soft: rgba(245, 158, 11, 0.16) !important;
+  --danger-soft: rgba(239, 68, 68, 0.16) !important;
+}
+
+/* Force table wrapper & header dark */
+html[data-theme="dark"] .table-container,
+html[data-theme="dark"] .table-header,
+html[data-theme="dark"] .table-responsive,
+html[data-theme="dark"] .table-wrap,
+html[data-theme="dark"] table,
+html[data-theme="dark"] #orderdata,
+html[data-theme="dark"] #products,
+html[data-theme="dark"] #cat,
+html[data-theme="dark"] #userTable {
+  background: #111827 !important;
+  border-color: #243247 !important;
+  color: #f1f5f9 !important;
+}
+
+/* Header row (both static thead AND JS-generated first row) */
+html[data-theme="dark"] .table-responsive > table > thead > tr > th,
+html[data-theme="dark"] .table-responsive > table > thead > tr > td,
+html[data-theme="dark"] table thead > tr > th,
+html[data-theme="dark"] table thead > tr > td {
+  background: #172033 !important;
+  color: #cbd5e1 !important;
+  border: 0 !important;
+  border-bottom: 1px solid #243247 !important;
+}
+
+/* Body rows — covers BOTH <td> AND JS-generated <th> inside <tbody>! */
+html[data-theme="dark"] table tbody > tr,
+html[data-theme="dark"] #orderdata > tbody > tr,
+html[data-theme="dark"] #products > tbody > tr,
+html[data-theme="dark"] #cat > tbody > tr,
+html[data-theme="dark"] #userTable > tbody > tr {
+  background: #111827 !important;
+  border: 0 !important;
+}
+
+html[data-theme="dark"] table tbody > tr:nth-child(even),
+html[data-theme="dark"] #orderdata > tbody > tr:nth-child(even),
+html[data-theme="dark"] #products > tbody > tr:nth-child(even),
+html[data-theme="dark"] #cat > tbody > tr:nth-child(even),
+html[data-theme="dark"] #userTable > tbody > tr:nth-child(even) {
+  background: #151e30 !important;
+}
+
+html[data-theme="dark"] table tbody > tr:hover,
+html[data-theme="dark"] #orderdata > tbody > tr:hover,
+html[data-theme="dark"] #products > tbody > tr:hover,
+html[data-theme="dark"] #cat > tbody > tr:hover,
+html[data-theme="dark"] #userTable > tbody > tr:hover {
+  background: #1c2942 !important;
+}
+
+html[data-theme="dark"] table tbody > tr > td,
+html[data-theme="dark"] table tbody > tr > th,
+html[data-theme="dark"] #orderdata > tbody > tr > th,
+html[data-theme="dark"] #orderdata > tbody > tr > td,
+html[data-theme="dark"] #products > tbody > tr > th,
+html[data-theme="dark"] #products > tbody > tr > td,
+html[data-theme="dark"] #cat > tbody > tr > th,
+html[data-theme="dark"] #cat > tbody > tr > td,
+html[data-theme="dark"] #userTable > tbody > tr > th,
+html[data-theme="dark"] #userTable > tbody > tr > td {
+  background: transparent !important;
+  color: #e2e8f0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid #1f2b40 !important;
+  box-shadow: none !important;
+}
+
+/* Order items, qty badges, status pills & icon buttons in Dark Mode */
+html[data-theme="dark"] .order-item,
+html[data-theme="dark"] .order-items-list,
+html[data-theme="dark"] .order-item-name,
+html[data-theme="dark"] .order-item-row,
+html[data-theme="dark"] #orderdata > tbody > tr > th * {
+  color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .qty-badge {
+  background: #1e293b !important;
+  color: #93c5fd !important;
+  border: 1px solid #334155 !important;
+}
+
+html[data-theme="dark"] .status-cell-wrap {
+  background: rgba(16, 185, 129, 0.16) !important;
+  color: #6ee7b7 !important;
+  border: 1px solid rgba(16, 185, 129, 0.28) !important;
+}
+html[data-theme="dark"] .status-cell-wrap .icon-btn {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #6ee7b7 !important;
+}
+
+html[data-theme="dark"] .icon-btn,
+html[data-theme="dark"] .icon-btn-view {
+  background: #172033 !important;
+  border-color: #243247 !important;
+  color: #93c5fd !important;
+}
+html[data-theme="dark"] .icon-btn:hover {
+  background: #2563eb !important;
+  color: #ffffff !important;
+}
+
+/* Modals in Dark Mode */
+html[data-theme="dark"] .modal-content,
+html[data-theme="dark"] .modal-header,
+html[data-theme="dark"] .modal-body,
+html[data-theme="dark"] .modal-footer {
+  background: #111827 !important;
+  border-color: #243247 !important;
+  color: #f1f5f9 !important;
+}
+html[data-theme="dark"] .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%) !important;
+}
+
+/* Light-mode safety for tbody > th matching td */
+table tbody > tr > th,
+#orderdata > tbody > tr > th,
+#products > tbody > tr > th,
+#cat > tbody > tr > th,
+#userTable > tbody > tr > th {
+  font-weight: 500;
+  border: 0 !important;
+  border-bottom: 1px solid #eef2f7 !important;
+  background: transparent !important;
+  vertical-align: middle !important;
+}
+
+/* ==========================================================================
+   TRUE BLACK / CHARCOAL DARK MODE (Vercel / Linear Style) + Seamless Footer
+   Overrides navy dark shades with crisp neutral black/zinc surfaces
+   ========================================================================== */
+html[data-theme="dark"] {
+  --bg: #09090b !important;
+  --bg-soft: #0f0f12 !important;
+  --surface: #121214 !important;
+  --surface-2: #18181b !important;
+  --card: #121214 !important;
+  --ink: #fafafa !important;
+  --ink-soft: #d4d4d8 !important;
+  --muted: #a1a1aa !important;
+  --line: #27272a !important;
+  --line-strong: #3f3f46 !important;
+  --tint: rgba(255, 255, 255, 0.08) !important;
+  --primary-soft: rgba(59, 130, 246, 0.16) !important;
+}
+
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+  background: #09090b !important;
+  color: #fafafa !important;
+}
+
+html[data-theme="dark"] header,
+html[data-theme="dark"] nav,
+html[data-theme="dark"] .admin-topbar,
+html[data-theme="dark"] .admin-header,
+html[data-theme="dark"] .admin-nav,
+html[data-theme="dark"] .navbar {
+  background: #0c0c0e !important;
+  border-color: #27272a !important;
+}
+
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .stat-card,
+html[data-theme="dark"] .kpi-card,
+html[data-theme="dark"] .dashboard-card,
+html[data-theme="dark"] .settings-card,
+html[data-theme="dark"] .setting-card,
+html[data-theme="dark"] .section-card,
+html[data-theme="dark"] .modal-content,
+html[data-theme="dark"] .modal-header,
+html[data-theme="dark"] .modal-body,
+html[data-theme="dark"] .modal-footer,
+html[data-theme="dark"] .dropdown-menu,
+html[data-theme="dark"] .table-container,
+html[data-theme="dark"] .table-header,
+html[data-theme="dark"] .table-responsive,
+html[data-theme="dark"] table,
+html[data-theme="dark"] #orderdata,
+html[data-theme="dark"] #products,
+html[data-theme="dark"] #cat,
+html[data-theme="dark"] #userTable {
+  background: #121214 !important;
+  border-color: #27272a !important;
+  color: #fafafa !important;
+}
+
+html[data-theme="dark"] .table-responsive > table > thead > tr > th,
+html[data-theme="dark"] table thead > tr > th,
+html[data-theme="dark"] table thead > tr > td {
+  background: #18181b !important;
+  color: #d4d4d8 !important;
+  border-bottom: 1px solid #27272a !important;
+}
+
+html[data-theme="dark"] table tbody > tr,
+html[data-theme="dark"] #orderdata > tbody > tr,
+html[data-theme="dark"] #products > tbody > tr,
+html[data-theme="dark"] #cat > tbody > tr,
+html[data-theme="dark"] #userTable > tbody > tr {
+  background: #121214 !important;
+}
+
+html[data-theme="dark"] table tbody > tr:nth-child(even),
+html[data-theme="dark"] #orderdata > tbody > tr:nth-child(even),
+html[data-theme="dark"] #products > tbody > tr:nth-child(even),
+html[data-theme="dark"] #cat > tbody > tr:nth-child(even),
+html[data-theme="dark"] #userTable > tbody > tr:nth-child(even) {
+  background: #161619 !important;
+}
+
+html[data-theme="dark"] table tbody > tr:hover,
+html[data-theme="dark"] #orderdata > tbody > tr:hover,
+html[data-theme="dark"] #products > tbody > tr:hover,
+html[data-theme="dark"] #cat > tbody > tr:hover,
+html[data-theme="dark"] #userTable > tbody > tr:hover {
+  background: #1e1e22 !important;
+}
+
+html[data-theme="dark"] table tbody > tr > td,
+html[data-theme="dark"] table tbody > tr > th,
+html[data-theme="dark"] #orderdata > tbody > tr > th,
+html[data-theme="dark"] #orderdata > tbody > tr > td,
+html[data-theme="dark"] #products > tbody > tr > th,
+html[data-theme="dark"] #products > tbody > tr > td,
+html[data-theme="dark"] #cat > tbody > tr > th,
+html[data-theme="dark"] #cat > tbody > tr > td,
+html[data-theme="dark"] #userTable > tbody > tr > th,
+html[data-theme="dark"] #userTable > tbody > tr > td {
+  color: #e4e4e7 !important;
+  border-bottom: 1px solid #222226 !important;
+}
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+  background: #09090b !important;
+  border: 1px solid #27272a !important;
+  color: #fafafa !important;
+}
+html[data-theme="dark"] input:focus,
+html[data-theme="dark"] select:focus,
+html[data-theme="dark"] textarea:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2) !important;
+}
+html[data-theme="dark"] .notification-item,
+html[data-theme="dark"] .notif-row,
+html[data-theme="dark"] .toggle-row,
+html[data-theme="dark"] .setting-item,
+html[data-theme="dark"] .qty-badge {
+  background: #18181b !important;
+  border-color: #27272a !important;
+  color: #e4e4e7 !important;
+}
+
+/* Seamless full-width footer (Light + True Black Dark) */
+.admin-footer,
+footer.admin-footer {
+  width: 100% !important;
+  margin: 28px 0 0 0 !important;
+  padding: 16px 28px !important;
+  border-radius: 0 !important;
+  border: 0 !important;
+  border-top: 1px solid #e2e8f0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  font-size: 12.5px !important;
+  color: #64748b !important;
+}
+html[data-theme="dark"] .admin-footer,
+html[data-theme="dark"] footer.admin-footer,
+html[data-theme="dark"] footer {
+  background: #09090b !important;
+  border-top: 1px solid #27272a !important;
+  color: #a1a1aa !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* === Dark Mode Icon Contrast & Soft Bright Red Logout Button === */
+html[data-theme="dark"] .admin-nav a,
+html[data-theme="dark"] nav a,
+html[data-theme="dark"] .admin-nav button {
+  color: #a1a1aa !important;
+}
+html[data-theme="dark"] .admin-nav a svg,
+html[data-theme="dark"] nav a svg,
+html[data-theme="dark"] .admin-nav button svg {
+  stroke: #a1a1aa !important;
+  color: #a1a1aa !important;
+}
+html[data-theme="dark"] .admin-nav a:hover,
+html[data-theme="dark"] nav a:hover,
+html[data-theme="dark"] .admin-nav a:hover svg,
+html[data-theme="dark"] nav a:hover svg {
+  color: #fafafa !important;
+  stroke: #fafafa !important;
+}
+html[data-theme="dark"] .admin-nav a.active,
+html[data-theme="dark"] nav a.active,
+html[data-theme="dark"] .admin-nav a.active svg,
+html[data-theme="dark"] nav a.active svg {
+  color: #60a5fa !important;
+  stroke: #60a5fa !important;
+}
+
+/* Logout Button / Link in Dark Mode */
+html[data-theme="dark"] .logout-btn,
+html[data-theme="dark"] [onclick*="logout" i],
+html[data-theme="dark"] [onclick*="logOut" i],
+html[data-theme="dark"] .admin-nav a[href*="login"],
+html[data-theme="dark"] button.btn-logout {
+  color: #f87171 !important;
+}
+html[data-theme="dark"] .logout-btn svg,
+html[data-theme="dark"] [onclick*="logout" i] svg,
+html[data-theme="dark"] [onclick*="logOut" i] svg,
+html[data-theme="dark"] .admin-nav a[href*="login"] svg {
+  stroke: #f87171 !important;
+  color: #f87171 !important;
+}
+html[data-theme="dark"] .logout-btn:hover,
+html[data-theme="dark"] [onclick*="logout" i]:hover,
+html[data-theme="dark"] [onclick*="logOut" i]:hover {
+  background: rgba(248, 113, 113, 0.14) !important;
+  color: #fca5a5 !important;
+}
+
+/* === Final 10/10 Dark Mode Polish: Bright KPI Numbers & Sleek Dark Icon Tiles === */
+html[data-theme="dark"] .stat-card h2,
+html[data-theme="dark"] .stat-card h3,
+html[data-theme="dark"] .stat-card .stat-value,
+html[data-theme="dark"] .stat-card .stat-number,
+html[data-theme="dark"] .stat-card .count,
+html[data-theme="dark"] .stat-value,
+html[data-theme="dark"] .stat-number,
+html[data-theme="dark"] .kpi-value,
+html[data-theme="dark"] .metric-value,
+html[data-theme="dark"] #totalOrder,
+html[data-theme="dark"] #pendingOrder,
+html[data-theme="dark"] #completeOrder,
+html[data-theme="dark"] #totalUser,
+html[data-theme="dark"] #totalCategory,
+html[data-theme="dark"] #totalProduct,
+html[data-theme="dark"] #totalProducts,
+html[data-theme="dark"] .stat-card p.display-number {
+  color: #fafafa !important;
+}
+
+/* Soft dark translucent blue icon squares (no glaring white boxes on black) */
+html[data-theme="dark"] .stat-icon,
+html[data-theme="dark"] .kpi-icon,
+html[data-theme="dark"] .card-icon,
+html[data-theme="dark"] .metric-icon,
+html[data-theme="dark"] .setting-icon,
+html[data-theme="dark"] .section-icon,
+html[data-theme="dark"] .stat-card .icon-box,
+html[data-theme="dark"] .setting-card .icon-box,
+html[data-theme="dark"] .settings-card .icon-box {
+  background: rgba(59, 130, 246, 0.14) !important;
+  border: 1px solid rgba(96, 165, 250, 0.25) !important;
+  color: #60a5fa !important;
+  box-shadow: none !important;
+}
+html[data-theme="dark"] .stat-icon svg,
+html[data-theme="dark"] .kpi-icon svg,
+html[data-theme="dark"] .card-icon svg,
+html[data-theme="dark"] .metric-icon svg,
+html[data-theme="dark"] .setting-icon svg,
+html[data-theme="dark"] .section-icon svg,
+html[data-theme="dark"] .stat-card .icon-box svg,
+html[data-theme="dark"] .setting-card .icon-box svg,
+html[data-theme="dark"] .settings-card .icon-box svg {
+  stroke: #60a5fa !important;
+  color: #60a5fa !important;
+}
+
+/* Subtle crisp white stroke on table active sort/header icons */
+html[data-theme="dark"] .icon-btn-view,
+html[data-theme="dark"] .icon-btn-view svg {
+  background: rgba(59, 130, 246, 0.14) !important;
+  color: #60a5fa !important;
+  stroke: #60a5fa !important;
+}
+
+html[data-theme="dark"] .cards-grid .card .card-value,
+html[data-theme="dark"] .cards-grid .card .number,
+html[data-theme="dark"] .cards-grid .card h2,
+html[data-theme="dark"] .cards-grid .card h3,
+html[data-theme="dark"] .cards-grid .card strong,
+html[data-theme="dark"] .cards-grid .card p:last-of-type {
+  color: #fafafa !important;
+}
+html[data-theme="dark"] .cards-grid .card .card-title,
+html[data-theme="dark"] .cards-grid .card p:first-of-type {
+  color: #a1a1aa !important;
+}
+
+/* Exact Admin Dashboard KPI IDs in True Black Dark Mode */
+html[data-theme="dark"] .cards-grid .card h3 {
+  color: #a1a1aa !important;
+}
+html[data-theme="dark"] #totalOrders,
+html[data-theme="dark"] #pendingOrders,
+html[data-theme="dark"] #completeOrders,
+html[data-theme="dark"] #users,
+html[data-theme="dark"] #Category,
+html[data-theme="dark"] #product {
+  color: #fafafa !important;
+}
+
+/* === Sleek 3px Left Accent Borders on Admin KPI Cards (Light + True Black Dark) === */
+.cards-grid .card {
+  border-left: 3px solid #3b82f6 !important;
+}
+.cards-grid .card:nth-child(1) { border-left-color: #3b82f6 !important; } /* Total Orders - Blue */
+.cards-grid .card:nth-child(2) { border-left-color: #f59e0b !important; } /* Pending Order - Amber */
+.cards-grid .card:nth-child(3) { border-left-color: #10b981 !important; } /* Complete Order - Emerald */
+.cards-grid .card:nth-child(4) { border-left-color: #6366f1 !important; } /* Total User - Indigo */
+.cards-grid .card:nth-child(5) { border-left-color: #06b6d4 !important; } /* Total Category - Cyan */
+.cards-grid .card:nth-child(6) { border-left-color: #64748b !important; } /* Total Products - Slate */
+
+/* === Rock-Solid Fixed Full-Width Admin Header & Nav (Never Scrolls) === */
+.header {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  z-index: 1050 !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+}
+.sidebar {
+  position: fixed !important;
+  top: var(--header-h, 64px) !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  z-index: 1040 !important;
+  margin: 0 !important;
+}
+body:has(.header) {
+  padding-top: calc(var(--header-h, 64px) + var(--nav-h, 52px)) !important;
+}
+
+/* === Full-Width Sticky Bottom Admin Footer === */
+body:has(footer.admin-footer) {
+  min-height: 100vh !important;
+  min-height: 100svh !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+footer.admin-footer {
+  width: 100% !important;
+  margin-top: auto !important;
+  margin-bottom: 0 !important;
+  padding: 16px clamp(16px, 2.4vw, 32px) !important;
+  box-sizing: border-box !important;
+}
+
+/* === 60fps Scroll Performance Fix (No Blur Repaints) === */
+.header, .sidebar {
+  background: #ffffff !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+  contain: layout style;
+}
+html[data-theme="dark"] .header,
+html[data-theme="dark"] .sidebar {
+  background: #121214 !important;
+}
+
+/* === Pinned Flush Bottom Admin Footer (Matches User Side Minimal Bar) === */
+footer.admin-footer {
+  position: fixed !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 13px clamp(16px, 2.4vw, 32px) !important;
+  background: #f8fafc !important;
+  border-top: 1px solid #e2e8f0 !important;
+  color: #64748b !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  z-index: 1020 !important;
+  box-sizing: border-box !important;
+}
+html[data-theme="dark"] footer.admin-footer {
+  background: #121214 !important;
+  border-top: 1px solid #27272a !important;
+  color: #a1a1aa !important;
+}
+body:has(footer.admin-footer) {
+  padding-bottom: 58px !important;
+}
+
+/* === Color-Coded Admin Status Pills (Complete / Accept / Pending / Cancel) === */
+.ecom-status-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 5px 12px !important;
+  border-radius: 999px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  text-transform: capitalize !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+}
+.ecom-st-dot {
+  width: 7px !important;
+  height: 7px !important;
+  border-radius: 50% !important;
+  flex-shrink: 0 !important;
+}
+.ecom-st-complete {
+  background: #dcfce7 !important;
+  color: #15803d !important;
+  border: 1px solid #bbf7d0 !important;
+}
+.ecom-st-complete .ecom-st-dot { background: #16a34a !important; }
+.ecom-st-accept {
+  background: #dbeafe !important;
+  color: #1d4ed8 !important;
+  border: 1px solid #bfdbfe !important;
+}
+.ecom-st-accept .ecom-st-dot { background: #2563eb !important; }
+.ecom-st-pending {
+  background: #fef3c7 !important;
+  color: #b45309 !important;
+  border: 1px solid #fde68a !important;
+}
+.ecom-st-pending .ecom-st-dot { background: #d97706 !important; }
+.ecom-st-cancel {
+  background: #fee2e2 !important;
+  color: #b91c1c !important;
+  border: 1px solid #fecaca !important;
+}
+.ecom-st-cancel .ecom-st-dot { background: #dc2626 !important; }
+
+/* Dark Mode Status Pills */
+html[data-theme="dark"] .ecom-st-complete {
+  background: rgba(22, 163, 74, 0.16) !important;
+  color: #4ade80 !important;
+  border-color: rgba(74, 222, 128, 0.3) !important;
+}
+html[data-theme="dark"] .ecom-st-accept {
+  background: rgba(37, 99, 235, 0.18) !important;
+  color: #60a5fa !important;
+  border-color: rgba(96, 165, 250, 0.32) !important;
+}
+html[data-theme="dark"] .ecom-st-pending {
+  background: rgba(217, 119, 6, 0.18) !important;
+  color: #fbbf24 !important;
+  border-color: rgba(251, 191, 36, 0.32) !important;
+}
+html[data-theme="dark"] .ecom-st-cancel {
+  background: rgba(220, 38, 38, 0.18) !important;
+  color: #f87171 !important;
+  border-color: rgba(248, 113, 113, 0.32) !important;
+}
+
+/* === Custom Confirm Delete Popup Modal (Light + Dark) === */
+.ecom-confirm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.45);
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+.ecom-confirm-overlay.is-open { opacity: 1; }
+.ecom-confirm-box {
+  width: min(390px, 100%);
+  padding: 28px 24px 22px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 22px 50px rgba(15, 23, 42, 0.22);
+  text-align: center;
+  transform: translate3d(0, 14px, 0) scale(0.96);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ecom-confirm-overlay.is-open .ecom-confirm-box {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+.ecom-confirm-icon {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 14px;
+  border-radius: 14px;
+  background: #fee2e2;
+  color: #dc2626;
+  display: grid;
+  place-items: center;
+}
+.ecom-confirm-title {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 800;
+  color: #0f172a;
+}
+.ecom-confirm-msg {
+  margin: 0 0 22px;
+  font-size: 13.5px;
+  color: #64748b;
+  line-height: 1.5;
+}
+.ecom-confirm-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.ecom-confirm-btn {
+  height: 42px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 0;
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+.ecom-confirm-btn:hover { transform: translate3d(0, -1px, 0); }
+.ecom-confirm-cancel {
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #e2e8f0;
+}
+.ecom-confirm-ok {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: #ffffff;
+}
+html[data-theme="dark"] .ecom-confirm-box {
+  background: #18181b;
+  border-color: #27272a;
+}
+html[data-theme="dark"] .ecom-confirm-title { color: #fafafa; }
+html[data-theme="dark"] .ecom-confirm-msg { color: #a1a1aa; }
+html[data-theme="dark"] .ecom-confirm-icon {
+  background: rgba(239, 68, 68, 0.18);
+  color: #f87171;
+}
+html[data-theme="dark"] .ecom-confirm-cancel {
+  background: #27272a;
+  color: #e4e4e7;
+  border-color: #3f3f46;
+}
+
+
+/* Keep admin password eye toggle strictly centered on idle, hover, focus & click */
+.admin-password-wrap {
+    position: relative !important;
+}
+.admin-eye,
+.admin-eye:hover,
+.admin-eye:focus,
+.admin-eye:active {
+    position: absolute !important;
+    top: 50% !important;
+    right: 6px !important;
+    margin: 0 !important;
+    transform: translateY(-50%) !important;
+    box-shadow: none !important;
+}
+.admin-eye:active {
+    transform: translateY(-50%) scale(0.94) !important;
+}

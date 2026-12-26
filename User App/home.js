@@ -1,10 +1,10 @@
 import { firebaseConfig } from './firebase_config.js'
 import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js";
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js";
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js";
 import { getFirestore, doc, getDoc, getDocs, collection } from 'https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js';
-import { showPopup } from './toast.js';
+import { showPopup, showAuthPromptModal } from './toast.js';
 
-const app = initializeApp(firebaseConfig)
+const app = (getApps().find(a => a.name === "user-app") || initializeApp(firebaseConfig, "user-app"))
 const auth = getAuth(app)
 const db = getFirestore(app)
 
@@ -20,6 +20,11 @@ let activeCategoryKey = "ALL";
 
 function updateCartBadge() {
     if (!cartCountEl) return;
+    const u = auth.currentUser;
+    if (!u || u.email === "admin@ecomstore.com") {
+        cartCountEl.innerText = 0;
+        return;
+    }
     const cart = JSON.parse(localStorage.getItem("products")) || [];
     cartCountEl.innerText = cart.length;
 }
@@ -27,11 +32,26 @@ updateCartBadge();
 
 function getCurrentUser() {
     onAuthStateChanged(auth, async function (user) {
-        if (!user) {
+        const authItem = document.getElementById("authMenuItem");
+        if (!user || user.email === "admin@ecomstore.com") {
+            localStorage.removeItem("userLogin");
+            localStorage.removeItem("userId");
+            localStorage.removeItem("customerName");
+            localStorage.removeItem("customerEmail");
             name.innerText = "Welcome to Store";
+            if (image) image.src = "./assets/guest-avatar.png";
+            updateCartBadge();
+            if (authItem) {
+                authItem.innerHTML = '<a class="dropdown-item" href="./login.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>Sign In / Register</a>';
+            }
             return;
         }
+        if (authItem) {
+            authItem.innerHTML = '<a class="dropdown-item text-danger" href="#" onclick="event.preventDefault(); logOut(); return false;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>Logout</a>';
+        }
+        localStorage.setItem("userLogin", "true");
         localStorage.setItem("userId", user.uid);
+        updateCartBadge();
         try {
             const userRef = doc(db, "users", user.uid);
             const data = await getDoc(userRef);
@@ -61,10 +81,16 @@ function getCurrentUser() {
     });
 }
 
-function logOut() {
-    signOut(auth)
-    localStorage.clear()
-    location.replace("login.html")
+async function logOut() {
+    try {
+        await signOut(auth);
+    } catch (e) {
+        console.warn("User sign-out warning:", e);
+    }
+    ["userLogin", "userId", "customerName", "customerEmail", "products", "selectedProduct"].forEach((k) => {
+        localStorage.removeItem(k);
+    });
+    location.replace("login.html");
 }
 window.logOut = logOut
 
@@ -92,6 +118,11 @@ async function getAlLCategory() {
 }
 
 async function loadAllProducts() {
+    if (productsEl) {
+        productsEl.innerHTML = Array.from({ length: 4 }, () =>
+            '<div class="ecom-skel-card"><div class="ecom-skel-block" style="height:160px;margin-bottom:10px;"></div><div class="ecom-skel-block" style="height:14px;width:72%;margin-bottom:8px;"></div><div class="ecom-skel-block" style="height:11px;width:90%;margin-bottom:14px;"></div><div class="ecom-skel-block" style="height:30px;width:100%;"></div></div>'
+        ).join("");
+    }
     const prodSnap = await getDocs(collection(db, "Products"));
     const seen = new Set();
     allProducts = [];
@@ -153,6 +184,13 @@ function selectCategory(catKey, catName, btnEl) {
 window.selectCategory = selectCategory;
 
 async function AddToCard(id) {
+    if (!auth.currentUser || auth.currentUser.email === "admin@ecomstore.com") {
+        showAuthPromptModal({
+            title: "Sign in to buy",
+            message: "Please sign in or create an account to add products to your cart and place orders."
+        });
+        return;
+    }
     var previousData = JSON.parse(localStorage.getItem("products")) || []
     let check = previousData.some((data) => data.id == id);
     if (check == true) {
@@ -171,6 +209,7 @@ async function AddToCard(id) {
     previousData.push(data)
     localStorage.setItem("products", JSON.stringify(previousData))
     updateCartBadge();
+    if (typeof window.ecomBounceCart === "function") window.ecomBounceCart();
     showPopup("Item added to cart successfully", "success");
 }
 window.AddToCard = AddToCard;
@@ -178,3 +217,17 @@ window.AddToCard = AddToCard;
 getCurrentUser()
 getAlLCategory()
 loadAllProducts()
+
+// Strict Guest Mode: Guests can only view products & prices.
+// Block Cart, My Orders, and any protected link until signed in / registered.
+document.addEventListener("click", (e) => {
+    const link = e.target.closest('a[href*="AddToCard.html"], a[href*="myOrders.html"]');
+    if (!link) return;
+    if (!auth.currentUser || auth.currentUser.email === "admin@ecomstore.com") {
+        e.preventDefault();
+        showAuthPromptModal({
+            title: "Account required",
+            message: "Please sign in or register to view your cart and orders."
+        });
+    }
+});
