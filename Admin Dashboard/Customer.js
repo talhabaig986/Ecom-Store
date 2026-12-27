@@ -1,7 +1,7 @@
 import { showPopup } from "./theme.js";
 import { firebaseConfig } from './config/firebase_config.js'
 import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js";
-import { getFirestore, collection, where, getDocs, query, doc, updateDoc } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js";
+import { getFirestore, collection, getDocs, doc, updateDoc } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js";
 
 const app = (getApps().find(a => a.name === "admin-app") || initializeApp(firebaseConfig, "admin-app"))
 const db = getFirestore(app)
@@ -51,32 +51,35 @@ async function getAllCustomer() {
         userTable.innerHTML += `<tr><td colspan="7" style="text-align:center;">No data found</td></tr>`;
         return;
     }
-    for (var index in data.docs) {
-        let userDoc = data.docs[index]
-        let user = userDoc.data()
-        let isDisabled = Boolean(user.disabled)
-        let statusBadge = isDisabled
+    data.docs.forEach((userDoc, index) => {
+        const user = userDoc.data()
+        const isDisabled = Boolean(user.disabled)
+        const statusBadge = isDisabled
             ? `<span class="status-badge status-disabled">Disabled</span>`
             : `<span class="status-badge status-active">Active</span>`
-        let actionBtn = isDisabled
+        const actionBtn = isDisabled
             ? `<button class="icon-btn icon-btn-enable" title="Enable User" aria-label="Enable User" onclick="toggleUserStatus('${userDoc.id}', true)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></button>`
             : `<button class="icon-btn icon-btn-disable" title="Disable User" aria-label="Disable User" onclick="toggleUserStatus('${userDoc.id}', false)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg></button>`
 
-        let picCell = user.imageUrl == undefined
+        const picCell = !user.imageUrl
             ? `No Photo`
-            : `<img src=${user.imageUrl} class="profile"/>`
+            : `<img src="${user.imageUrl}" class="profile" alt="${user.name || 'Customer'}"/>`
+
+        const contactText = (user.contactNo && String(user.contactNo).trim())
+            ? user.contactNo
+            : `<span style="color:#64748b;font-style:italic;">No Contact</span>`
 
         userTable.innerHTML += `
             <tr>
-                <th>${Number(index) + 1}</th>
+                <th>${index + 1}</th>
                 <th>${picCell}</th>
                 <th>${user.email || ""}</th>
                 <th>${user.name || ""}</th>
-                <th>${user.contactNo || ""}</th>
+                <th>${contactText}</th>
                 <th>${statusBadge}</th>
                 <th>${actionBtn}</th>
             </tr>
         `
-    }
+    })
 }
 getAllCustomer()
