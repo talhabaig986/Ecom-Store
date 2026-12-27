@@ -25,10 +25,10 @@ function getStatusEmailColors(statusText) {
     if (s.includes("cancel") || s.includes("reject")) {
         return { status_bg: "#fee2e2", status_color: "#dc2626", status_border: "#fca5a5" };
     }
-    if (s.includes("complete") || s.includes("deliver") || s.includes("accept")) {
+    if (s.includes("complete") || s.includes("deliver")) {
         return { status_bg: "#dcfce7", status_color: "#15803d", status_border: "#86efac" };
     }
-    if (s.includes("continue") || s.includes("process") || s.includes("ship")) {
+    if (s.includes("accept") || s.includes("continue") || s.includes("process") || s.includes("ship")) {
         return { status_bg: "#eaf3ff", status_color: "#1769e0", status_border: "#bfdbfe" };
     }
     return { status_bg: "#fef3c7", status_color: "#b45309", status_border: "#fcd34d" };
@@ -37,7 +37,8 @@ function getStatusEmailColors(statusText) {
 function getOrderStatusClass(statusText) {
     const s = String(statusText || "pending").toLowerCase();
     if (s.includes("cancel") || s.includes("reject")) return "cancel";
-    if (s.includes("complete") || s.includes("deliver") || s.includes("accept")) return "complete";
+    if (s.includes("complete") || s.includes("deliver")) return "complete";
+    if (s.includes("accept") || s.includes("continue") || s.includes("process") || s.includes("ship")) return "accept";
     return "pending";
 }
 
@@ -102,6 +103,9 @@ const getAllOrder = async () => {
         const displayOrderNo = d["orderNumber"] || String(i + 1).padStart(4, "0");
         const realOrderId = d["orderId"] || value.id;
         const statusClass = getOrderStatusClass(d["orderStatus"]);
+        const wrapStyle = statusClass === "accept"
+            ? ' style="background:#eaf3ff;color:#1769e0;"'
+            : "";
 
         orderList.push({
             ...d,
@@ -115,7 +119,7 @@ const getAllOrder = async () => {
             <th class="items-col">${itemsSummary}</th>
             <th>Rs ${String(d["totalPrice"] ?? 0).replace(/^(\$|Rs\s*)/i, "")}</th>
             <th class="${statusClass}">
-                <div class="status-cell-wrap">
+                <div class="status-cell-wrap"${wrapStyle}>
                     <span style="display:inline-block;">${d["orderStatus"]}</span>
                     <button class="icon-btn icon-btn-update" title="Update Order" aria-label="Update Order" onclick="ViewOrderStatus('${realOrderId}', '${d["orderStatus"]}')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button>
                 </div>
