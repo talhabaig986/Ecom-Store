@@ -23,8 +23,11 @@ const email = document.getElementById("email");
 const password = document.getElementById("password");
 const google = document.getElementById("google");
 
+let isLoggingIn = false;
+
 google.addEventListener("click", async function () {
     const provider = new GoogleAuthProvider();
+    isLoggingIn = true;
     try {
         const result = await signInWithPopup(auth, provider);
         const user = result.user;
@@ -34,6 +37,7 @@ google.addEventListener("click", async function () {
         if (userSnap.exists() && userSnap.data().disabled === true) {
             await signOut(auth);
             showPopup("Your account has been disabled by Admin", "error");
+            isLoggingIn = false;
             return;
         }
 
@@ -46,44 +50,63 @@ google.addEventListener("click", async function () {
             }, { merge: true });
         }
 
-        localStorage.setItem("userLogin", true);
+        localStorage.setItem("userLogin", "true");
         localStorage.setItem("userId", user.uid);
         localStorage.setItem("customerEmail", user.email || "");
         location.replace("home.html");
     } catch (e) {
         console.log(e);
+        isLoggingIn = false;
         showPopup(getFriendlyError(e, "Google sign-in failed. Please try again."), "error");
     }
 });
 
 signin.addEventListener("click", async function () {
-    await signInWithEmailAndPassword(auth, email.value, password.value)
-        .then(async (user) => {
-            if (user.user.emailVerified == false) {
-                showPopup("Please verify your email first", "info");
-                await sendEmailVerification(user.user);
-            } else {
-                const q = query(dbRef, where("email", "==", email.value));
-                const querySnapshot = await getDocs(q);
-                if (!querySnapshot.empty && querySnapshot.docs[0].data().disabled === true) {
-                    await signOut(auth);
-                    showPopup("Your account has been disabled by Admin", "error");
-                    return;
-                }
-                localStorage.setItem("userLogin", true);
-                localStorage.setItem("userId", user.user.uid);
-                localStorage.setItem("customerEmail", email.value || "");
-                location.replace("home.html");
-            }
-        })
-        .catch((e) => {
-            console.log(e);
-            showPopup(getFriendlyError(e, "Invalid email or password. Please try again."), "error");
-        });
+    const userEmail = (email.value || "").trim();
+    const userPass = password.value || "";
+    if (!userEmail) {
+        showPopup("Please enter your email address.", "error");
+        return;
+    }
+    if (!userPass) {
+        showPopup("Please enter your password.", "error");
+        return;
+    }
+
+    isLoggingIn = true;
+    try {
+        const user = await signInWithEmailAndPassword(auth, userEmail, userPass);
+        if (user.user.emailVerified == false) {
+            showPopup("Please verify your email first.", "info");
+            await sendEmailVerification(user.user);
+            await signOut(auth);
+            isLoggingIn = false;
+            return;
+        }
+
+        const q = query(dbRef, where("email", "==", userEmail));
+        const querySnapshot = await getDocs(q);
+        if (!querySnapshot.empty && querySnapshot.docs[0].data().disabled === true) {
+            await signOut(auth);
+            showPopup("Your account has been disabled by Admin", "error");
+            isLoggingIn = false;
+            return;
+        }
+
+        localStorage.setItem("userLogin", "true");
+        localStorage.setItem("userId", user.user.uid);
+        localStorage.setItem("customerEmail", userEmail);
+        location.replace("home.html");
+    } catch (e) {
+        console.log(e);
+        isLoggingIn = false;
+        showPopup(getFriendlyError(e, "Invalid email or password. Please try again."), "error");
+    }
 });
 
 function checkLoginStatus() {
     onAuthStateChanged(auth, (user) => {
+        if (isLoggingIn) return;
         if (user && user.email !== "admin@ecomstore.com") {
             localStorage.setItem("userLogin", "true");
             localStorage.setItem("userId", user.uid);
