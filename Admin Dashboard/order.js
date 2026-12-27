@@ -34,6 +34,13 @@ function getStatusEmailColors(statusText) {
     return { status_bg: "#fef3c7", status_color: "#b45309", status_border: "#fcd34d" };
 }
 
+function getOrderStatusClass(statusText) {
+    const s = String(statusText || "pending").toLowerCase();
+    if (s.includes("cancel") || s.includes("reject")) return "cancel";
+    if (s.includes("complete") || s.includes("deliver") || s.includes("accept")) return "complete";
+    return "pending";
+}
+
 const getAllOrder = async () => {
     orderList = []
 
@@ -94,6 +101,7 @@ const getAllOrder = async () => {
 
         const displayOrderNo = d["orderNumber"] || String(i + 1).padStart(4, "0");
         const realOrderId = d["orderId"] || value.id;
+        const statusClass = getOrderStatusClass(d["orderStatus"]);
 
         orderList.push({
             ...d,
@@ -106,10 +114,7 @@ const getAllOrder = async () => {
             <th>${customerName}</th>
             <th class="items-col">${itemsSummary}</th>
             <th>Rs ${String(d["totalPrice"] ?? 0).replace(/^(\$|Rs\s*)/i, "")}</th>
-            <th class=${d["orderStatus"] == "pending" ? "pending" :
-                d["orderStatus"] == "cancel" ? "cancel" :
-                    d["orderStatus"] == "complete" ? "complete" :
-                        "pending"}>
+            <th class="${statusClass}">
                 <div class="status-cell-wrap">
                     <span style="display:inline-block;">${d["orderStatus"]}</span>
                     <button class="icon-btn icon-btn-update" title="Update Order" aria-label="Update Order" onclick="ViewOrderStatus('${realOrderId}', '${d["orderStatus"]}')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button>
